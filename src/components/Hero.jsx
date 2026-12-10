@@ -127,7 +127,7 @@ export default function Hero({ content, metrics, lang, theme }) {
               <div className="portrait-blob-ring" aria-hidden="true" />
               <div className="portrait-blob-frame">
                 <img
-                  src={`${import.meta.env.BASE_URL}laras-photo.jpg?v=4`}
+                  src={`${import.meta.env.BASE_URL}laras-photo.jpg?v=5`}
                   alt="Laras Agustin — Fullstack Web Developer & WebGIS Specialist"
                   className="hero-portrait-img"
                 />

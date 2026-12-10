@@ -662,8 +662,8 @@ textarea {
 
 .portrait-stage {
   position: relative;
-  width: 285px;
-  aspect-ratio: 940 / 1300;
+  width: 280px;
+  aspect-ratio: 840 / 1260;
   max-width: 100%;
 }
 
