@@ -281,7 +281,7 @@ export const CONTENT = {
       ],
       education: {
         school: 'Politeknik Negeri Indramayu',
-        degree: 'D3 Teknik Informatika (A.Md.Kom.) — Cumlaude',
+        degree: 'D3 Teknik Informatika (A.Md.Kom.)',
         period: '2023 – 2026',
         location: 'Indramayu, Jawa Barat',
         gpa: 'IPK: 3,89 / 4,00',
@@ -304,7 +304,7 @@ export const CONTENT = {
       activities: [
         {
           src: 'activities/wisuda-cumlaude.jpg',
-          title: 'Lulus Cumlaude (IPK 3,89)',
+          title: 'Lulus D3 Teknik Informatika (IPK 3,89)',
           sub: 'Wisuda D3 Teknik Informatika Politeknik Negeri Indramayu',
         },
         {
@@ -669,7 +669,7 @@ export const CONTENT = {
       ],
       education: {
         school: 'Politeknik Negeri Indramayu',
-        degree: 'D3 Informatics Engineering (A.Md.Kom.) — Cumlaude',
+        degree: 'D3 Informatics Engineering (A.Md.Kom.)',
         period: '2023 – 2026',
         location: 'Indramayu, West Java',
         gpa: 'GPA: 3.89 / 4.00',
@@ -692,7 +692,7 @@ export const CONTENT = {
       activities: [
         {
           src: 'activities/wisuda-cumlaude.jpg',
-          title: 'Cumlaude Graduate (GPA 3.89)',
+          title: 'Informatics Engineering Graduate (GPA 3.89)',
           sub: 'D3 Informatics Graduation — Politeknik Negeri Indramayu',
         },
         {
