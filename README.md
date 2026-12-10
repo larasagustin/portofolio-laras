@@ -1,6 +1,6 @@
-# Laras Agustin — Professional Portfolio
+# Laras Agustin, A.Md.Kom. — Professional Portfolio
 
-Portofolio web interaktif **Laras Agustin** — Lulusan D3 Teknik Informatika Politeknik Negeri Indramayu (IPK 3,89/4,00), berpengalaman sebagai Web Developer Intern di PT. Grage Media Technology, dan saat ini aktif sebagai **Staff IT (PHP Programmer) Intern di PT. Gistex**.
+Portofolio web interaktif **Laras Agustin, A.Md.Kom.** — Lulusan D3 Teknik Informatika Politeknik Negeri Indramayu (Cumlaude, IPK 3,89/4,00), berpengalaman sebagai Web Developer Intern di PT. Grage Media Technology, dan saat ini aktif sebagai **Staff IT (PHP Programmer) Intern di PT. Gistex**.
 
 ## Fitur Utama
 

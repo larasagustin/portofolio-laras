@@ -1,5 +1,6 @@
 export const PROFILE = {
   name: 'Laras Agustin',
+  fullName: 'Laras Agustin, A.Md.Kom.',
   initials: 'LA',
   location: 'Indramayu / Bandung, Jawa Barat',
   phoneDisplay: '0853-1459-5352',
@@ -11,8 +12,8 @@ export const PROFILE = {
   gpa: '3,89 / 4,00',
   gpaEn: '3.89 / 4.00',
   university: 'Politeknik Negeri Indramayu',
-  degreeId: 'D3 Teknik Informatika',
-  degreeEn: 'D3 Informatics Engineering',
+  degreeId: 'D3 Teknik Informatika (A.Md.Kom.)',
+  degreeEn: 'D3 Informatics Engineering (A.Md.Kom.)',
   studyPeriod: '2023 – 2026',
 };
 
@@ -280,7 +281,7 @@ export const CONTENT = {
       ],
       education: {
         school: 'Politeknik Negeri Indramayu',
-        degree: 'D3 Teknik Informatika',
+        degree: 'D3 Teknik Informatika (A.Md.Kom.) — Cumlaude',
         period: '2023 – 2026',
         location: 'Indramayu, Jawa Barat',
         gpa: 'IPK: 3,89 / 4,00',
@@ -653,7 +654,7 @@ export const CONTENT = {
       ],
       education: {
         school: 'Politeknik Negeri Indramayu',
-        degree: 'D3 Informatics Engineering',
+        degree: 'D3 Informatics Engineering (A.Md.Kom.) — Cumlaude',
         period: '2023 – 2026',
         location: 'Indramayu, West Java',
         gpa: 'GPA: 3.89 / 4.00',

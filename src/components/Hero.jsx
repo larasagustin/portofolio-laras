@@ -47,7 +47,7 @@ export default function Hero({ content, metrics, lang, theme }) {
             </div>
 
             <h1 className="hero-title hero-stagger-2" style={{ marginBottom: '10px' }}>
-              {PROFILE.name}
+              {PROFILE.fullName}
             </h1>
 
             <div className="role-rotator hero-stagger-2" aria-live="polite">

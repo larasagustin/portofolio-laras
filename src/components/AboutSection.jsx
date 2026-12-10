@@ -1,4 +1,4 @@
-import { Code2, Database, Layers } from 'lucide-react';
+/*  */import { Code2, Database, Layers } from 'lucide-react';
 import Reveal from './Reveal';
 
 const PILLAR_ICONS = {

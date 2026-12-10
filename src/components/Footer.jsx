@@ -78,7 +78,7 @@ export default function Footer({ content, nav, lang }) {
           </div>
 
           <div className="footer-bottom">
-            <span>© 2026 {PROFILE.name}. {content.note}</span>
+            <span>© 2026 {PROFILE.fullName} {content.note}</span>
             <span className="footer-location">
               <MapPin size={14} style={{ color: 'var(--accent)' }} />
               <span>{PROFILE.location}</span>

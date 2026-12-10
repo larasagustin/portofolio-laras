@@ -603,10 +603,10 @@ textarea {
 
 .hero-title {
   margin: 0 0 18px;
-  font-size: clamp(2.05rem, 4.1vw, 3.1rem);
+  font-size: clamp(1.9rem, 3.65vw, 2.75rem);
   font-weight: 800;
-  line-height: 1.12;
-  letter-spacing: -0.032em;
+  line-height: 1.14;
+  letter-spacing: -0.03em;
   color: var(--text);
 }
 
