@@ -21,6 +21,12 @@ const TAB_ICONS = {
 export default function ExperienceSection({ content }) {
   const [activeTab, setActiveTab] = useState('work');
   const [zoomPhoto, setZoomPhoto] = useState(null);
+  const [zoomIdx, setZoomIdx] = useState(0);
+
+  const openZoom = (act) => {
+    setZoomIdx(0);
+    setZoomPhoto(act);
+  };
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -203,7 +209,7 @@ export default function ExperienceSection({ content }) {
                   key={act.src}
                   className="activity-photo-card"
                   style={{ cursor: 'pointer' }}
-                  onClick={() => setZoomPhoto(act)}
+                  onClick={() => openZoom(act)}
                 >
                   <div className="activity-photo-frame">
                     <img
@@ -243,11 +249,28 @@ export default function ExperienceSection({ content }) {
             </div>
             <div style={{ borderRadius: '12px', overflow: 'hidden', background: '#0f172a' }}>
               <img
-                src={`${import.meta.env.BASE_URL}${zoomPhoto.src}?v=4`}
+                src={`${import.meta.env.BASE_URL}${
+                  zoomPhoto.photos ? zoomPhoto.photos[zoomIdx]?.src : zoomPhoto.src
+                }?v=4`}
                 alt={zoomPhoto.title}
-                style={{ width: '100%', maxHeight: '72vh', objectFit: 'contain', display: 'block' }}
+                style={{ width: '100%', maxHeight: '68vh', objectFit: 'contain', display: 'block' }}
               />
             </div>
+            {zoomPhoto.photos && zoomPhoto.photos.length > 1 && (
+              <div className="modal-shot-tabs" style={{ marginTop: '12px' }}>
+                {zoomPhoto.photos.map((p, i) => (
+                  <button
+                    key={p.src}
+                    type="button"
+                    className={`filter-pill ${zoomIdx === i ? 'active' : ''}`}
+                    style={{ padding: '6px 12px', fontSize: '0.78rem' }}
+                    onClick={() => setZoomIdx(i)}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       )}
