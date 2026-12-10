@@ -147,6 +147,10 @@ export const CONTENT = {
             'Monitoring status aset aktif/rusak untuk mempercepat audit tim Staff IT.',
           ],
           previewType: 'inventory',
+          screenshots: [
+            { src: 'projects/it-asset-dashboard.png', label: 'Dashboard Aset IT' },
+            { src: 'projects/it-asset-lending.png', label: 'Peminjaman & Pengembalian' },
+          ],
         },
         {
           id: 'webgis-bencana',
@@ -253,6 +257,9 @@ export const CONTENT = {
             'Berperan pada pengembangan sistem berbasis web untuk digitalisasi pengelolaan informasi dan kegiatan PKL sekolah.',
           ],
           previewType: 'pkl',
+          screenshots: [
+            { src: 'projects/pkl-dashboard.png', label: 'Dashboard SIM-PKL' },
+          ],
         },
         {
           id: 'iot-pakan-kucing',
@@ -270,6 +277,9 @@ export const CONTENT = {
             'Berfokus pada sisi pengembangan web (antarmuka kontrol jadwal & status), sedangkan perangkat keras mikrokontroler & sensor IoT dikerjakan oleh rekan tim.',
           ],
           previewType: 'iot',
+          screenshots: [
+            { src: 'projects/iot-feeder-web.png', label: 'Web Control Panel IoT' },
+          ],
         },
         {
           id: 'presensi-gps-ai',
@@ -287,6 +297,9 @@ export const CONTENT = {
             'Berperan khusus pada pengembangan web: analisis kebutuhan, perancangan UI/UX web, basis data MySQL, serta implementasi Laravel & PHP (bagian mobile app dikerjakan rekan tim).',
           ],
           previewType: 'presensi',
+          screenshots: [
+            { src: 'projects/presensi-web.png', label: 'Dashboard Presensi GPS & AI' },
+          ],
         },
       ],
     },
@@ -593,6 +606,10 @@ export const CONTENT = {
             'Active/damaged asset monitoring to streamline IT staff audits.',
           ],
           previewType: 'inventory',
+          screenshots: [
+            { src: 'projects/it-asset-dashboard.png', label: 'IT Asset Dashboard' },
+            { src: 'projects/it-asset-lending.png', label: 'Borrowing & Return Module' },
+          ],
         },
         {
           id: 'webgis-bencana',
@@ -699,6 +716,9 @@ export const CONTENT = {
             'Focused strictly on web development to digitize school internship records and activity management.',
           ],
           previewType: 'pkl',
+          screenshots: [
+            { src: 'projects/pkl-dashboard.png', label: 'SIM-PKL Dashboard' },
+          ],
         },
         {
           id: 'iot-pakan-kucing',
@@ -716,6 +736,9 @@ export const CONTENT = {
             'Focused exclusively on web development while microcontroller & IoT sensor hardware were built by teammates.',
           ],
           previewType: 'iot',
+          screenshots: [
+            { src: 'projects/iot-feeder-web.png', label: 'IoT Web Control Panel' },
+          ],
         },
         {
           id: 'presensi-gps-ai',
@@ -733,6 +756,9 @@ export const CONTENT = {
             'Owned the web development scope (requirements analysis, web UI/UX, MySQL database, and Laravel/PHP backend); mobile app development was handled by teammates.',
           ],
           previewType: 'presensi',
+          screenshots: [
+            { src: 'projects/presensi-web.png', label: 'GPS & AI Attendance Dashboard' },
+          ],
         },
       ],
     },
