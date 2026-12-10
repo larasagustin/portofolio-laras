@@ -49,7 +49,7 @@ export default function App() {
         <ContactSection content={content.contact} lang={lang} />
       </main>
 
-      <Footer content={content.footer} />
+      <Footer content={content.footer} nav={content.nav} lang={lang} />
     </>
   );
 }

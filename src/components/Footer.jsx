@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
+import GitHubIcon from './GitHubIcon';
+import { GmailIcon, WhatsAppIcon } from './SocialIcons';
 
-export default function Footer({ content }) {
+export default function Footer({ content, nav, lang }) {
   const [showTop, setShowTop] = useState(false);
 
   useEffect(() => {
@@ -12,21 +14,76 @@ export default function Footer({ content }) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const gmailUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    PROFILE.email
+  )}`;
+
   return (
     <>
       <footer className="footer">
-        <div className="container footer-inner">
-          <div>
-            <strong style={{ color: 'var(--text)' }}>{PROFILE.name}</strong> — {content.note}
+        <div className="container">
+          <div className="footer-main">
+            <div className="footer-brand-col">
+              <a href="#top" className="brand" aria-label={PROFILE.name}>
+                <span className="brand-mark">{PROFILE.initials}</span>
+                <span>{PROFILE.name}</span>
+              </a>
+              <p className="footer-tagline">
+                {lang === 'id'
+                  ? 'Fullstack Web Developer (PHP & Laravel) • WebGIS Specialist'
+                  : 'Fullstack Web Developer (PHP & Laravel) • WebGIS Specialist'}
+              </p>
+            </div>
+
+            <nav className="footer-nav" aria-label="Footer navigation">
+              {nav.map((item) => (
+                <a key={item.id} href={`#${item.id}`} className="footer-nav-link">
+                  {item.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="footer-socials">
+              <a
+                href={PROFILE.whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="footer-social-btn"
+                aria-label="WhatsApp"
+                title="WhatsApp"
+              >
+                <WhatsAppIcon size={18} color="#25D366" />
+              </a>
+              <a
+                href={gmailUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="footer-social-btn"
+                aria-label="Gmail"
+                title="Gmail"
+              >
+                <GmailIcon size={18} />
+              </a>
+              <a
+                href={PROFILE.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="footer-social-btn"
+                aria-label="GitHub"
+                title="GitHub"
+              >
+                <GitHubIcon size={18} />
+              </a>
+            </div>
           </div>
-          <a
-            href="#top"
-            className="btn btn-ghost btn-sm"
-            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-          >
-            <span>{content.backToTop}</span>
-            <ArrowUp size={14} />
-          </a>
+
+          <div className="footer-bottom">
+            <span>© 2026 {PROFILE.name}. {content.note}</span>
+            <span className="footer-location">
+              <MapPin size={14} style={{ color: 'var(--accent)' }} />
+              <span>{PROFILE.location}</span>
+            </span>
+          </div>
         </div>
       </footer>
 
