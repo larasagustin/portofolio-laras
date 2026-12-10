@@ -73,7 +73,7 @@ export default function LiveCVModal({ isOpen, onClose, lang }) {
             <div style={{ flex: 1 }}>
               <h1 className="cv-paper-name">{PROFILE.fullName}</h1>
               <p className="cv-paper-role">
-                Fullstack Web Developer (PHP &amp; Laravel) • Staff IT • WebGIS Specialist
+                Fullstack Web Developer (PHP, Laravel, React &amp; Java) • Staff IT • WebGIS Specialist
               </p>
               <div className="cv-paper-contact">
                 <span>{PROFILE.location}</span>

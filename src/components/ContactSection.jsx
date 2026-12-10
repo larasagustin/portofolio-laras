@@ -163,8 +163,8 @@ export default function ContactSection({ content, lang }) {
                 </div>
                 <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
                   {lang === 'id'
-                    ? 'Full-Time • PHP / Laravel Developer • WebGIS • IT Staff'
-                    : 'Full-Time • PHP / Laravel Developer • WebGIS • IT Staff'}
+                    ? 'Full-Time • Fullstack Web (PHP/Laravel/React) • Java • WebGIS'
+                    : 'Full-Time • Fullstack Web (PHP/Laravel/React) • Java • WebGIS'}
                 </div>
               </div>
             </div>

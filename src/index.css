@@ -685,8 +685,8 @@ textarea {
   display: block;
   object-fit: cover;
   object-position: center top;
-  mask-image: radial-gradient(ellipse 68% 72% at 48% 45%, #000 50%, rgba(0, 0, 0, 0.55) 72%, transparent 94%);
-  -webkit-mask-image: radial-gradient(ellipse 68% 72% at 48% 45%, #000 50%, rgba(0, 0, 0, 0.55) 72%, transparent 94%);
+  mask-image: radial-gradient(ellipse 58% 66% at 50% 47%, #000 38%, rgba(0, 0, 0, 0.35) 58%, transparent 74%);
+  -webkit-mask-image: radial-gradient(ellipse 58% 66% at 50% 47%, #000 38%, rgba(0, 0, 0, 0.35) 58%, transparent 74%);
 }
 
 [data-theme='light'] .hero-portrait-seamless,

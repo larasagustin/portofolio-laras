@@ -20,9 +20,10 @@ export const PROFILE = {
 export const TECH_TICKER = [
   'PHP 8',
   'Laravel',
+  'React',
+  'Java',
   'MySQL',
   'JavaScript',
-  'React',
   'HTML5 & CSS3',
   'Bootstrap',
   'Leaflet.js',
@@ -46,12 +47,12 @@ export const CONTENT = {
     hero: {
       availability: 'Staff IT (PHP Programmer) Intern • PT. Gistex',
       roles: [
-        'Fullstack Web Developer (PHP & Laravel)',
+        'Fullstack Web Developer (PHP, Laravel & React)',
         'Enterprise IT Asset & Information Systems',
-        'WebGIS & Spatial Data Specialist',
+        'WebGIS Specialist & Java Developer Learner',
       ],
       subheadline:
-        'Lulusan D3 Teknik Informatika Politeknik Negeri Indramayu (IPK 3,89/4,00) & Staff IT (PHP Programmer) Intern di PT. Gistex. Membangun sistem operasional perusahaan, aplikasi Laravel, dan WebGIS.',
+        'Lulusan D3 Teknik Informatika Politeknik Negeri Indramayu (IPK 3,89/4,00) & Staff IT (PHP Programmer) Intern di PT. Gistex. Berpengalaman membangun sistem berbasis PHP/Laravel & WebGIS, serta aktif mengembangkan keahlian di React dan Java.',
       primaryCta: 'Lihat Proyek',
       secondaryCta: 'Hubungi Saya',
       copiedEmail: 'Tersalin!',
@@ -105,9 +106,9 @@ export const CONTENT = {
         },
         {
           id: 'ui',
-          tag: 'React • JavaScript • Bootstrap',
-          title: 'Antarmuka Modern & Responsif',
-          desc: 'Dashboard admin intuitif dan tampilan mobile-first dengan animasi halus.',
+          tag: 'React • Java • JavaScript',
+          title: 'Frontend Modern & Pengembangan Software',
+          desc: 'Dashboard admin responsif, eksplorasi komponen React, serta dasar OOP menggunakan Java.',
         },
       ],
     },
@@ -454,8 +455,8 @@ export const CONTENT = {
       groups: [
         {
           id: 'web',
-          title: 'Web Development',
-          items: ['PHP', 'Laravel', 'HTML5', 'CSS3', 'JavaScript', 'React', 'Bootstrap'],
+          title: 'Web & Software Development',
+          items: ['PHP', 'Laravel', 'React', 'Java', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap'],
         },
         {
           id: 'gis',
@@ -477,7 +478,7 @@ export const CONTENT = {
     contact: {
       eyebrow: 'Kontak',
       title: 'Mari Terhubung',
-      subtitle: 'Siap berdiskusi untuk peluang PHP Programmer, Fullstack Developer, atau Sistem Informasi.',
+      subtitle: 'Siap berdiskusi untuk peluang Fullstack Web Developer, Software Engineer (PHP/React/Java), atau IT Staff.',
       formTitle: 'Kirim Pesan Cepat',
       formDesc: 'Langsung terhubung ke WhatsApp atau Gmail dalam satu klik.',
       fieldName: 'Nama / Perusahaan',
@@ -505,12 +506,12 @@ export const CONTENT = {
     hero: {
       availability: 'Staff IT (PHP Programmer) Intern • PT. Gistex',
       roles: [
-        'Fullstack Web Developer (PHP & Laravel)',
+        'Fullstack Web Developer (PHP, Laravel & React)',
         'Enterprise IT Asset & Information Systems',
-        'WebGIS & Spatial Data Specialist',
+        'WebGIS Specialist & Java Developer Learner',
       ],
       subheadline:
-        'D3 Informatics Engineering graduate from Politeknik Negeri Indramayu (GPA 3.89/4.00) & Staff IT (PHP Programmer) Intern at PT. Gistex. Building enterprise systems, Laravel apps, and WebGIS platforms.',
+        'D3 Informatics Engineering graduate from Politeknik Negeri Indramayu (GPA 3.89/4.00) & Staff IT (PHP Programmer) Intern at PT. Gistex. Experienced in PHP/Laravel & WebGIS while actively advancing skills in React and Java.',
       primaryCta: 'View Projects',
       secondaryCta: 'Contact Me',
       copiedEmail: 'Copied!',
@@ -564,9 +565,9 @@ export const CONTENT = {
         },
         {
           id: 'ui',
-          tag: 'React • JavaScript • Bootstrap',
-          title: 'Modern & Responsive UI',
-          desc: 'Intuitive admin dashboards and mobile-first layouts with smooth motion.',
+          tag: 'React • Java • JavaScript',
+          title: 'Modern Frontend & Software Engineering',
+          desc: 'Responsive admin dashboards, modern React UI components, and OOP foundations in Java.',
         },
       ],
     },
@@ -913,8 +914,8 @@ export const CONTENT = {
       groups: [
         {
           id: 'web',
-          title: 'Web Development',
-          items: ['PHP', 'Laravel', 'HTML5', 'CSS3', 'JavaScript', 'React', 'Bootstrap'],
+          title: 'Web & Software Development',
+          items: ['PHP', 'Laravel', 'React', 'Java', 'JavaScript', 'HTML5', 'CSS3', 'Bootstrap'],
         },
         {
           id: 'gis',
@@ -936,7 +937,7 @@ export const CONTENT = {
     contact: {
       eyebrow: 'Contact',
       title: "Let's Connect",
-      subtitle: 'Open to discussing PHP Programmer, Fullstack Developer, or Information Systems roles.',
+      subtitle: 'Open to Fullstack Web Developer, Software Engineer (PHP/React/Java), or IT Staff roles.',
       formTitle: 'Quick Message',
       formDesc: 'Connect directly via WhatsApp or Gmail in one click.',
       fieldName: 'Name / Company',

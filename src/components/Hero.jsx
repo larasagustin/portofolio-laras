@@ -143,12 +143,12 @@ export default function Hero({ content, metrics, lang, theme }) {
 
               <div className="orbit-pill orbit-pill-left" aria-hidden="true">
                 <Code2 size={15} style={{ color: 'var(--accent)' }} />
-                <span>PHP • Laravel</span>
+                <span>PHP • React • Java</span>
               </div>
 
               <div className="orbit-pill orbit-pill-right" aria-hidden="true">
                 <Globe2 size={15} style={{ color: 'var(--accent-2)' }} />
-                <span>WebGIS • MySQL</span>
+                <span>Laravel • WebGIS</span>
               </div>
             </div>
           </div>

@@ -30,8 +30,8 @@ export default function Footer({ content, nav, lang }) {
               </a>
               <p className="footer-tagline">
                 {lang === 'id'
-                  ? 'Fullstack Web Developer (PHP & Laravel) • WebGIS Specialist'
-                  : 'Fullstack Web Developer (PHP & Laravel) • WebGIS Specialist'}
+                  ? 'Fullstack Web Developer • PHP, Laravel, React, Java & WebGIS'
+                  : 'Fullstack Web Developer • PHP, Laravel, React, Java & WebGIS'}
               </p>
             </div>
 
