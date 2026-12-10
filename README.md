@@ -1,6 +1,6 @@
 # Laras Agustin, A.Md.Kom. — Professional Portfolio
 
-Portofolio web interaktif **Laras Agustin, A.Md.Kom.** — Lulusan D3 Teknik Informatika Politeknik Negeri Indramayu (IPK 3,89/4,00), berpengalaman sebagai Web Developer Intern di PT. Grage Media Technology, dan saat ini aktif sebagai **Staff IT (PHP Programmer) Intern di PT. Gistex**.
+Portofolio web interaktif **Laras Agustin, A.Md.Kom.** — Lulusan D3 Teknik Informatika Politeknik Negeri Indramayu (IPK 3,89/4,00), berpengalaman sebagai Web Developer Intern di PT. Grage Media Technology, dan saat ini aktif sebagai **Staff IT (PHP Programmer) Intern di PT Gistex**.
 
 ## Fitur Utama
 
@@ -15,7 +15,7 @@ Portofolio web interaktif **Laras Agustin, A.Md.Kom.** — Lulusan D3 Teknik Inf
 
 | Proyek | Peran | Teknologi Utama |
 | :--- | :--- | :--- |
-| **Sistem IT Asset Inventory & Peminjaman Karyawan (PT. Gistex)** | Staff IT (PHP Programmer) | PHP, MySQL, JavaScript, Bootstrap |
+| **Sistem IT Asset Inventory & Peminjaman Karyawan (PT Gistex)** | Staff IT (PHP Programmer) | PHP, MySQL, JavaScript, Bootstrap |
 | **WebGIS Pemetaan Dampak Bencana Hidrometeorologi** | Fullstack & GIS Specialist | Laravel, Leaflet.js, QGIS, GeoJSON, MySQL |
 | **Website Koperasi Desa Merah Putih** | Web Developer | PHP, Laravel, MySQL, Bootstrap |
 | **Sistem Perpustakaan & BK SMK Samudra Nusantara** | Web Developer | PHP, MySQL, JavaScript, Bootstrap (RBAC) |

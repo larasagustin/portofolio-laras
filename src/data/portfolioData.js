@@ -45,14 +45,14 @@ export const CONTENT = {
     ],
     ctaHire: 'Hubungi Saya',
     hero: {
-      availability: 'Staff IT (PHP Programmer) Intern • PT. Gistex',
+      availability: 'Staff IT (PHP Programmer) Intern • PT Gistex',
       roles: [
         'Fullstack Web Developer (PHP, Laravel & React)',
         'Enterprise IT Asset & Information Systems',
         'WebGIS Specialist & Java Developer Learner',
       ],
       subheadline:
-        'Lulusan D3 Teknik Informatika Politeknik Negeri Indramayu (IPK 3,89/4,00) & Staff IT (PHP Programmer) Intern di PT. Gistex. Berpengalaman membangun sistem berbasis PHP/Laravel & WebGIS, serta aktif mengembangkan keahlian di React dan Java.',
+        'Lulusan D3 Teknik Informatika Politeknik Negeri Indramayu (IPK 3,89/4,00) & Staff IT (PHP Programmer) Intern di PT Gistex. Berpengalaman membangun sistem berbasis PHP/Laravel & WebGIS, serta aktif mengembangkan keahlian di React dan Java.',
       primaryCta: 'Lihat Proyek',
       secondaryCta: 'Hubungi Saya',
       copiedEmail: 'Tersalin!',
@@ -68,7 +68,7 @@ export const CONTENT = {
       },
       {
         type: 'text',
-        value: 'PT. Gistex',
+        value: 'PT Gistex',
         label: 'Staff IT (PHP Programmer)',
         sub: 'Magang Aktif • Kab. Bandung',
       },
@@ -134,7 +134,7 @@ export const CONTENT = {
         {
           id: 'it-asset-inventory',
           category: 'system',
-          badge: 'Enterprise • PT. Gistex',
+          badge: 'Enterprise • PT Gistex',
           title: 'Sistem IT Asset Inventory & Peminjaman Karyawan',
           role: 'Staff IT (PHP Programmer)',
           period: 'Magang Aktif',
@@ -337,7 +337,7 @@ export const CONTENT = {
       ],
       workItems: [
         {
-          company: 'PT. Gistex',
+          company: 'PT Gistex',
           role: 'Staff IT (PHP Programmer) — Magang',
           location: 'Jl. Nanjung No. 82, Kel. Lagadar, Kec. Margaasih, Kab. Bandung, Jawa Barat 40216',
           period: 'Saat Ini',
@@ -526,14 +526,14 @@ export const CONTENT = {
     ],
     ctaHire: 'Contact Me',
     hero: {
-      availability: 'Staff IT (PHP Programmer) Intern • PT. Gistex',
+      availability: 'Staff IT (PHP Programmer) Intern • PT Gistex',
       roles: [
         'Fullstack Web Developer (PHP, Laravel & React)',
         'Enterprise IT Asset & Information Systems',
         'WebGIS Specialist & Java Developer Learner',
       ],
       subheadline:
-        'D3 Informatics Engineering graduate from Politeknik Negeri Indramayu (GPA 3.89/4.00) & Staff IT (PHP Programmer) Intern at PT. Gistex. Experienced in PHP/Laravel & WebGIS while actively advancing skills in React and Java.',
+        'D3 Informatics Engineering graduate from Politeknik Negeri Indramayu (GPA 3.89/4.00) & Staff IT (PHP Programmer) Intern at PT Gistex. Experienced in PHP/Laravel & WebGIS while actively advancing skills in React and Java.',
       primaryCta: 'View Projects',
       secondaryCta: 'Contact Me',
       copiedEmail: 'Copied!',
@@ -549,7 +549,7 @@ export const CONTENT = {
       },
       {
         type: 'text',
-        value: 'PT. Gistex',
+        value: 'PT Gistex',
         label: 'Staff IT (PHP Programmer)',
         sub: 'Active Intern • Bandung',
       },
@@ -615,7 +615,7 @@ export const CONTENT = {
         {
           id: 'it-asset-inventory',
           category: 'system',
-          badge: 'Enterprise • PT. Gistex',
+          badge: 'Enterprise • PT Gistex',
           title: 'IT Asset Inventory & Employee Lending System',
           role: 'Staff IT (PHP Programmer)',
           period: 'Active Internship',
@@ -818,7 +818,7 @@ export const CONTENT = {
       ],
       workItems: [
         {
-          company: 'PT. Gistex',
+          company: 'PT Gistex',
           role: 'Staff IT (PHP Programmer) — Intern',
           location: 'Jl. Nanjung No. 82, Lagadar, Margaasih, Bandung Regency, West Java 40216',
           period: 'Present',
