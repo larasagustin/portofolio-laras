@@ -1,14 +1,16 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Check, Code2, Copy, Download, Globe2, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, Check, Code2, Copy, FileText, Globe2, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import GitHubIcon from './GitHubIcon';
 import { GmailIcon, WhatsAppIcon } from './SocialIcons';
 import AnimatedCounter from './AnimatedCounter';
 import HeroCanvas from './HeroCanvas';
+import LiveCVModal from './LiveCVModal';
 
 export default function Hero({ content, metrics, lang, theme }) {
   const [copied, setCopied] = useState(false);
   const [roleIndex, setRoleIndex] = useState(0);
+  const [cvOpen, setCvOpen] = useState(false);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -64,14 +66,14 @@ export default function Hero({ content, metrics, lang, theme }) {
                 <ArrowRight size={17} className="btn-arrow" />
               </a>
 
-              <a
-                href={`${import.meta.env.BASE_URL}CV_Laras_Agustin.pdf`}
-                download="CV_Laras_Agustin_AMdKom.pdf"
+              <button
+                type="button"
                 className="btn btn-secondary"
+                onClick={() => setCvOpen(true)}
               >
-                <Download size={16} />
-                <span>{lang === 'id' ? 'Download CV' : 'Download CV'}</span>
-              </a>
+                <FileText size={16} />
+                <span>{lang === 'id' ? 'CV Otomatis (PDF)' : 'Live CV (PDF)'}</span>
+              </button>
 
               <a href="#contact" className="btn btn-ghost">
                 <Mail size={16} />
@@ -180,6 +182,8 @@ export default function Hero({ content, metrics, lang, theme }) {
           <span>{lang === 'id' ? 'Gulir ke bawah' : 'Scroll to explore'}</span>
         </a>
       </div>
+
+      <LiveCVModal isOpen={cvOpen} onClose={() => setCvOpen(false)} lang={lang} />
     </section>
   );
 }
