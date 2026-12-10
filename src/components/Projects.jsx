@@ -20,7 +20,7 @@ export default function Projects({ content }) {
   const filteredCollege =
     activeFilter === 'all' || activeFilter === 'college' ? collegeItems : [];
 
-  const showFeaturedLayout = activeFilter === 'all' && filteredPrimary.length === 5;
+  const showFeaturedLayout = activeFilter === 'all' && filteredPrimary.length % 2 === 1;
 
   const openModal = (project) => {
     setActiveShotIdx(0);

@@ -74,7 +74,7 @@ export const CONTENT = {
       },
       {
         type: 'counter',
-        target: 8,
+        target: 9,
         decimals: 0,
         suffix: '+ Sistem',
         label: 'Aplikasi Web & GIS',
@@ -240,6 +240,28 @@ export const CONTENT = {
           screenshots: [
             { src: 'projects/undangan-home.jpg', label: 'Landing & Mobile Preview' },
             { src: 'projects/undangan-admin.png', label: 'Dashboard Manajemen Admin' },
+          ],
+        },
+        {
+          id: 'laras-photobooth',
+          category: 'frontend',
+          badge: 'React App • Photobooth',
+          title: 'LarasSnap — Cute Korean & Retro Photobooth Web App',
+          role: 'Frontend React Developer',
+          period: 'Proyek Mandiri',
+          repoUrl: 'https://github.com/larasagustin/photobooth-laras',
+          accessNote: 'Aplikasi React Client-Side (Webcam, Live Filter & Canvas PNG Export)',
+          summary: 'Aplikasi photobooth online bergaya Korea & retro lengkap dengan countdown kamera, 6 tema frame lucu, filter real-time, stiker, dan unduh strip PNG resolusi tinggi.',
+          flow: ['Live Camera / Upload', 'Tema, Filter & Stiker', 'Canvas PNG Strip'],
+          tech: ['React', 'JavaScript', 'HTML5 Canvas', 'WebRTC Camera', 'CSS3'],
+          highlights: [
+            'Mode pengambilan foto otomatis 3-2-1 dengan efek flash layar, suara shutter Web Audio, serta fallback upload foto.',
+            'Pilihan 3 layout strip (4-Cut, 3-Cut, 2x2 Grid), 6 tema frame pastel/retro, 6 filter warna real-time, stiker lucu, dan caption kustom.',
+            'Komposisi & unduh hasil photo strip berkualitas tinggi langsung di browser menggunakan HTML5 Canvas tanpa perlu server.',
+          ],
+          previewType: 'photobooth',
+          screenshots: [
+            { src: 'projects/photobooth-app.png', label: 'LarasSnap Studio & Photo Strip' },
           ],
         },
         {
@@ -533,7 +555,7 @@ export const CONTENT = {
       },
       {
         type: 'counter',
-        target: 8,
+        target: 9,
         decimals: 0,
         suffix: '+ Systems',
         label: 'Web & Spatial Apps',
@@ -699,6 +721,28 @@ export const CONTENT = {
           screenshots: [
             { src: 'projects/undangan-home.jpg', label: 'Landing & Mobile View' },
             { src: 'projects/undangan-admin.png', label: 'Admin Dashboard' },
+          ],
+        },
+        {
+          id: 'laras-photobooth',
+          category: 'frontend',
+          badge: 'React App • Photobooth',
+          title: 'LarasSnap — Cute Korean & Retro Photobooth Web App',
+          role: 'Frontend React Developer',
+          period: 'Personal Project',
+          repoUrl: 'https://github.com/larasagustin/photobooth-laras',
+          accessNote: 'Client-Side React App (Webcam, Live Filter & Canvas PNG Export)',
+          summary: 'Cute Korean & retro web photobooth featuring auto countdown capture, 6 pastel/retro frame themes, live filters, stickers, and high-res PNG strip downloads.',
+          flow: ['Live Camera / Upload', 'Themes, Filters & Stickers', 'Canvas PNG Strip'],
+          tech: ['React', 'JavaScript', 'HTML5 Canvas', 'WebRTC Camera', 'CSS3'],
+          highlights: [
+            'Auto 3-2-1 countdown burst capture with screen flash, Web Audio shutter sound, and multi-photo upload fallback.',
+            'Supports 3 photo strip layouts (4-Cut, 3-Cut, 2x2 Grid), 6 pastel/retro frame themes, 6 real-time CSS/Canvas filters, stickers, and custom captions.',
+            'Renders and exports crisp high-resolution PNG photo strips purely client-side via HTML5 Canvas.',
+          ],
+          previewType: 'photobooth',
+          screenshots: [
+            { src: 'projects/photobooth-app.png', label: 'LarasSnap Studio & Photo Strip' },
           ],
         },
         {
