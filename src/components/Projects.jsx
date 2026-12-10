@@ -7,6 +7,7 @@ import Reveal from './Reveal';
 export default function Projects({ content }) {
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
+  const [activeShotIdx, setActiveShotIdx] = useState(0);
 
   const filteredItems =
     activeFilter === 'all'
@@ -15,6 +16,11 @@ export default function Projects({ content }) {
 
   const showFeaturedLayout = activeFilter === 'all' && filteredItems.length === 5;
 
+  const openModal = (project) => {
+    setActiveShotIdx(0);
+    setSelectedProject(project);
+  };
+
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') setSelectedProject(null);
@@ -22,6 +28,8 @@ export default function Projects({ content }) {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
+
+  const baseUrl = import.meta.env.BASE_URL;
 
   return (
     <section id="projects" className="section">
@@ -52,6 +60,8 @@ export default function Projects({ content }) {
         <div className="projects-grid">
           {filteredItems.map((project, idx) => {
             const isFeatured = showFeaturedLayout && idx === 0;
+            const thumb = project.screenshots?.[0];
+
             return (
               <Reveal
                 key={project.id}
@@ -59,8 +69,21 @@ export default function Projects({ content }) {
                 style={isFeatured ? { gridColumn: '1 / -1' } : undefined}
               >
                 <article className={`project-card ${isFeatured ? 'project-card-featured' : ''}`}>
-                  <div className="project-preview">
-                    <ProjectVisual type={project.previewType} />
+                  <div
+                    className={`project-preview ${thumb ? 'project-preview-photo' : ''}`}
+                    onClick={() => openModal(project)}
+                    style={{ cursor: 'pointer' }}
+                  >
+                    {thumb ? (
+                      <img
+                        src={`${baseUrl}${thumb.src}`}
+                        alt={`${project.title} — ${thumb.label}`}
+                        className="project-thumb-img"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <ProjectVisual type={project.previewType} />
+                    )}
                   </div>
 
                   <div className="project-body">
@@ -89,7 +112,7 @@ export default function Projects({ content }) {
                         <button
                           type="button"
                           className="btn btn-secondary btn-sm"
-                          onClick={() => setSelectedProject(project)}
+                          onClick={() => openModal(project)}
                         >
                           <span>{content.viewDetails}</span>
                           <ArrowUpRight size={15} className="btn-arrow" />
@@ -155,12 +178,39 @@ export default function Projects({ content }) {
               </button>
             </div>
 
-            <div
-              className="project-preview"
-              style={{ borderRadius: '14px', border: '1px solid var(--border)', marginBottom: '16px' }}
-            >
-              <ProjectVisual type={selectedProject.previewType} />
-            </div>
+            {selectedProject.screenshots?.length ? (
+              <div style={{ marginBottom: '16px' }}>
+                <div className="modal-shot-frame">
+                  <img
+                    src={`${baseUrl}${selectedProject.screenshots[activeShotIdx]?.src}`}
+                    alt={selectedProject.screenshots[activeShotIdx]?.label}
+                    className="modal-shot-img"
+                  />
+                </div>
+                {selectedProject.screenshots.length > 1 && (
+                  <div className="modal-shot-tabs">
+                    {selectedProject.screenshots.map((shot, sIdx) => (
+                      <button
+                        key={shot.src}
+                        type="button"
+                        className={`filter-pill ${activeShotIdx === sIdx ? 'active' : ''}`}
+                        style={{ padding: '6px 12px', fontSize: '0.78rem' }}
+                        onClick={() => setActiveShotIdx(sIdx)}
+                      >
+                        {shot.label}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <div
+                className="project-preview"
+                style={{ borderRadius: '14px', border: '1px solid var(--border)', marginBottom: '16px' }}
+              >
+                <ProjectVisual type={selectedProject.previewType} />
+              </div>
+            )}
 
             {selectedProject.accessNote && (
               <div className="modal-access-banner">

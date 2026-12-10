@@ -1503,7 +1503,7 @@ textarea {
 }
 
 .project-preview {
-  height: 205px;
+  height: 210px;
   background: var(--bg-subtle);
   border-bottom: 1px solid var(--border);
   padding: 16px;
@@ -1511,6 +1511,91 @@ textarea {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+
+.project-preview-photo {
+  padding: 0;
+  background: #0f172a;
+}
+
+.project-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card:hover .project-thumb-img {
+  transform: scale(1.04);
+}
+
+.modal-shot-frame {
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg-subtle);
+  max-height: 360px;
+}
+
+.modal-shot-img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  display: block;
+  background: #0f172a;
+}
+
+.modal-shot-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.activity-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.activity-photo-card {
+  margin: 0;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.activity-photo-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-border);
+}
+
+.activity-photo-frame {
+  height: 210px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+
+.activity-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.activity-photo-card:hover .activity-photo-img {
+  transform: scale(1.04);
+}
+
+.activity-photo-caption {
+  padding: 14px 16px;
 }
 
 .project-preview svg {
@@ -2098,7 +2183,8 @@ textarea {
   .projects-grid,
   .skills-grid,
   .metrics-strip,
-  .project-card-featured {
+  .project-card-featured,
+  .activity-gallery-grid {
     grid-template-columns: 1fr;
   }
 

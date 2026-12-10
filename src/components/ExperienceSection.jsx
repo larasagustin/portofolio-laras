@@ -153,30 +153,58 @@ export default function ExperienceSection({ content }) {
         )}
 
         {activeTab === 'leadership' && (
-          <div key="leadership" className="career-panel career-two-col">
-            {content.leadershipItems.map((item, idx) => (
-              <article key={item.org} className="timeline-card">
-                <div className="timeline-top">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                    <div className="skill-icon-box" style={{ width: '36px', height: '36px' }}>
-                      {idx % 2 === 0 ? <Mic size={17} /> : <Users size={17} />}
+          <div key="leadership" className="career-panel">
+            <div className="career-two-col">
+              {content.leadershipItems.map((item, idx) => (
+                <article key={item.org} className="timeline-card">
+                  <div className="timeline-top">
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                      <div className="skill-icon-box" style={{ width: '36px', height: '36px' }}>
+                        {idx % 2 === 0 ? <Mic size={17} /> : <Users size={17} />}
+                      </div>
+                      <h3 className="timeline-org">{item.org}</h3>
                     </div>
-                    <h3 className="timeline-org">{item.org}</h3>
+                    <span className="timeline-period">{item.period}</span>
                   </div>
-                  <span className="timeline-period">{item.period}</span>
-                </div>
 
-                <div className="timeline-role" style={{ marginTop: '8px' }}>
-                  {item.role}
-                </div>
+                  <div className="timeline-role" style={{ marginTop: '8px' }}>
+                    {item.role}
+                  </div>
 
-                <ul className="bullet-list">
-                  {item.points.map((pt, pIdx) => (
-                    <li key={pIdx}>{pt}</li>
+                  <ul className="bullet-list">
+                    {item.points.map((pt, pIdx) => (
+                      <li key={pIdx}>{pt}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+
+            {content.activities && (
+              <div style={{ marginTop: '28px' }}>
+                <h3 style={{ margin: '0 0 14px', fontSize: '1.05rem', fontWeight: 800 }}>
+                  {content.galleryTitle}
+                </h3>
+                <div className="activity-gallery-grid">
+                  {content.activities.map((act) => (
+                    <figure key={act.src} className="activity-photo-card">
+                      <div className="activity-photo-frame">
+                        <img
+                          src={`${import.meta.env.BASE_URL}${act.src}`}
+                          alt={act.title}
+                          className="activity-photo-img"
+                          loading="lazy"
+                        />
+                      </div>
+                      <figcaption className="activity-photo-caption">
+                        <div style={{ fontWeight: 800, fontSize: '0.92rem' }}>{act.title}</div>
+                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{act.sub}</div>
+                      </figcaption>
+                    </figure>
                   ))}
-                </ul>
-              </article>
-            ))}
+                </div>
+              </div>
+            )}
           </div>
         )}
       </div>

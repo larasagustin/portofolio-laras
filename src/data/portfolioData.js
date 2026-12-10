@@ -163,6 +163,10 @@ export const CONTENT = {
             'Filter wilayah, legenda spasial kustom, dan grafik rekapitulasi dampak.',
           ],
           previewType: 'webgis',
+          screenshots: [
+            { src: 'projects/webgis-map.jpg', label: 'Peta Interaktif & RBS' },
+            { src: 'projects/webgis-home.jpg', label: 'Beranda WebGIS Indramayu' },
+          ],
         },
         {
           id: 'koperasi-merah-putih',
@@ -181,6 +185,10 @@ export const CONTENT = {
             'Dashboard admin pengelolaan anggota, transaksi, serta ekspor laporan otomatis.',
           ],
           previewType: 'koperasi',
+          screenshots: [
+            { src: 'projects/koperasi-admin.png', label: 'Kelola Anggota KDMP' },
+            { src: 'projects/koperasi-struk.png', label: 'Cetak Struk Transaksi' },
+          ],
         },
         {
           id: 'sim-perpustakaan-bk',
@@ -199,6 +207,10 @@ export const CONTENT = {
             'Hak akses berbasis peran (RBAC) untuk Admin, Pustakawan, Guru BK, dan Siswa.',
           ],
           previewType: 'school',
+          screenshots: [
+            { src: 'projects/perpus-home.jpg', label: 'Portal PerpusDigital' },
+            { src: 'projects/perpus-form.png', label: 'Form Peminjaman Buku' },
+          ],
         },
         {
           id: 'undangan-digital',
@@ -217,6 +229,10 @@ export const CONTENT = {
             'Terintegrasi backend PHP & MySQL untuk pengelolaan data undangan.',
           ],
           previewType: 'invitation',
+          screenshots: [
+            { src: 'projects/undangan-home.jpg', label: 'Landing & Mobile Preview' },
+            { src: 'projects/undangan-admin.png', label: 'Dashboard Manajemen Admin' },
+          ],
         },
       ],
     },
@@ -243,12 +259,12 @@ export const CONTENT = {
         },
         {
           company: 'PT. Grage Media Technology',
-          role: 'Web Developer Intern',
+          role: 'Web Developer Intern (Predikat Sangat Baik A/B)',
           location: 'Cirebon, Jawa Barat',
           period: '2023 – 2026',
           points: [
-            'Mengembangkan dan mengoptimalkan fitur aplikasi web sesuai spesifikasi teknis perusahaan.',
-            'Melakukan pengujian sistem berkala, troubleshooting, dan validasi data.',
+            'Mengembangkan fitur web berbasis MVC, CRUD, routing, dan role permission (Evaluasi 91/A).',
+            'Melakukan debugging, pengujian fitur, serta pelaporan teknis terstruktur (Evaluasi 90/B).',
           ],
         },
         {
@@ -271,16 +287,34 @@ export const CONTENT = {
       },
       certifications: [
         {
-          title: 'Sertifikat Magang Web Developer',
+          title: 'Sertifikat Magang Web Developer — Predikat Sangat Baik (A/B)',
           issuer: 'PT Grage Media Technology, Cirebon',
         },
         {
-          title: 'English Proficiency Test (EPT / TOEFL Prediction)',
-          issuer: 'Daily Bahasa Inggris',
+          title: 'English Proficiency Test (EPT / TOEFL Prediction) — Skor 483',
+          issuer: 'Listening: 39 • Structure: 50 • Reading: 56',
         },
         {
           title: 'Sertifikat Pemateri Pengenalan Prodi Teknik Informatika',
           issuer: 'Politeknik Negeri Indramayu',
+        },
+      ],
+      galleryTitle: 'Dokumentasi Kegiatan & Prestasi',
+      activities: [
+        {
+          src: 'activities/ai-speaker.jpg',
+          title: 'Pemateri AI Workshop',
+          sub: 'Pelatihan AI untuk Guru SMK Samudra Nusantara',
+        },
+        {
+          src: 'activities/bpbd-team.jpg',
+          title: 'Verifikasi Mitra BPBD',
+          sub: 'Presentasi WebGIS di BPBD Kab. Indramayu',
+        },
+        {
+          src: 'activities/porseni-volleyball.jpg',
+          title: 'Juara 1 Voli PORSENI 2024',
+          sub: 'Kompetisi Antar-Jurusan Politeknik Negeri Indramayu',
         },
       ],
       achievement: {
@@ -502,6 +536,10 @@ export const CONTENT = {
             'Region filters, customizable legends, and disaster impact charts.',
           ],
           previewType: 'webgis',
+          screenshots: [
+            { src: 'projects/webgis-map.jpg', label: 'Interactive Map & RBS' },
+            { src: 'projects/webgis-home.jpg', label: 'WebGIS Indramayu Home' },
+          ],
         },
         {
           id: 'koperasi-merah-putih',
@@ -520,6 +558,10 @@ export const CONTENT = {
             'Intuitive admin dashboard for member data and automated report exports.',
           ],
           previewType: 'koperasi',
+          screenshots: [
+            { src: 'projects/koperasi-admin.png', label: 'KDMP Member Dashboard' },
+            { src: 'projects/koperasi-struk.png', label: 'Transaction Receipt' },
+          ],
         },
         {
           id: 'sim-perpustakaan-bk',
@@ -538,6 +580,10 @@ export const CONTENT = {
             'Role-Based Access Control across Admin, Librarian, Counselor, and Student.',
           ],
           previewType: 'school',
+          screenshots: [
+            { src: 'projects/perpus-home.jpg', label: 'PerpusDigital Portal' },
+            { src: 'projects/perpus-form.png', label: 'Book Borrowing Form' },
+          ],
         },
         {
           id: 'undangan-digital',
@@ -556,6 +602,10 @@ export const CONTENT = {
             'Integrated PHP & MySQL backend for dynamic content updates.',
           ],
           previewType: 'invitation',
+          screenshots: [
+            { src: 'projects/undangan-home.jpg', label: 'Landing & Mobile View' },
+            { src: 'projects/undangan-admin.png', label: 'Admin Dashboard' },
+          ],
         },
       ],
     },
@@ -582,12 +632,12 @@ export const CONTENT = {
         },
         {
           company: 'PT. Grage Media Technology',
-          role: 'Web Developer Intern',
+          role: 'Web Developer Intern (Score: A/B)',
           location: 'Cirebon, West Java',
           period: '2023 – 2026',
           points: [
-            'Developed and optimized web application features to company technical specs.',
-            'Conducted routine system testing, troubleshooting, and data validation.',
+            'Built MVC web modules, CRUD workflows, routing, and RBAC permissions (Evaluation 91/A).',
+            'Performed debugging, feature testing, and structured technical reporting (Evaluation 90/B).',
           ],
         },
         {
@@ -610,16 +660,34 @@ export const CONTENT = {
       },
       certifications: [
         {
-          title: 'Web Developer Internship Certificate',
+          title: 'Web Developer Internship Certificate — Excellent (A/B)',
           issuer: 'PT Grage Media Technology, Cirebon',
         },
         {
-          title: 'English Proficiency Test (EPT / TOEFL Prediction)',
-          issuer: 'Daily Bahasa Inggris',
+          title: 'English Proficiency Test (EPT / TOEFL Prediction) — Score 483',
+          issuer: 'Listening: 39 • Structure: 50 • Reading: 56',
         },
         {
           title: 'Speaker Certificate — Informatics Orientation',
           issuer: 'Politeknik Negeri Indramayu',
+        },
+      ],
+      galleryTitle: 'Activity & Achievement Highlights',
+      activities: [
+        {
+          src: 'activities/ai-speaker.jpg',
+          title: 'AI Workshop Speaker',
+          sub: 'Training educators at SMK Samudra Nusantara',
+        },
+        {
+          src: 'activities/bpbd-team.jpg',
+          title: 'BPBD Partner Verification',
+          sub: 'WebGIS Presentation at BPBD Indramayu',
+        },
+        {
+          src: 'activities/porseni-volleyball.jpg',
+          title: '1st Place PORSENI 2024',
+          sub: 'Inter-Department Women’s Volleyball Polindra',
         },
       ],
       achievement: {
