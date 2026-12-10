@@ -330,7 +330,7 @@ export const CONTENT = {
         {
           src: 'activities/porseni-volleyball.jpg',
           title: 'Juara 1 Voli PORSENI 2024',
-          sub: 'Pengalungan Medali Juara 1 Antar-Jurusan Politeknik Negeri Indramayu',
+          sub: 'Kompetisi Antar-Jurusan Politeknik Negeri Indramayu',
         },
       ],
       achievement: {
@@ -718,7 +718,7 @@ export const CONTENT = {
         {
           src: 'activities/porseni-volleyball.jpg',
           title: '1st Place PORSENI 2024',
-          sub: 'Gold Medal Ceremony — Politeknik Negeri Indramayu',
+          sub: 'Inter-Department Women’s Volleyball Politeknik Negeri Indramayu',
         },
       ],
       achievement: {

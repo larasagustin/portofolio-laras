@@ -207,7 +207,7 @@ export default function ExperienceSection({ content }) {
                 >
                   <div className="activity-photo-frame">
                     <img
-                      src={`${import.meta.env.BASE_URL}${act.src}?v=3`}
+                      src={`${import.meta.env.BASE_URL}${act.src}?v=4`}
                       alt={act.title}
                       className="activity-photo-img"
                       loading="lazy"
@@ -243,7 +243,7 @@ export default function ExperienceSection({ content }) {
             </div>
             <div style={{ borderRadius: '12px', overflow: 'hidden', background: '#0f172a' }}>
               <img
-                src={`${import.meta.env.BASE_URL}${zoomPhoto.src}?v=3`}
+                src={`${import.meta.env.BASE_URL}${zoomPhoto.src}?v=4`}
                 alt={zoomPhoto.title}
                 style={{ width: '100%', maxHeight: '72vh', objectFit: 'contain', display: 'block' }}
               />
