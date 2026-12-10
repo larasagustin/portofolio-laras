@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowUpRight, CheckCircle2, Lock, X } from 'lucide-react';
+import GitHubIcon from './GitHubIcon';
 import ProjectVisual from './ProjectVisual';
 import Reveal from './Reveal';
 
@@ -84,19 +85,35 @@ export default function Projects({ content }) {
                     </div>
 
                     <div className="project-footer">
-                      <button
-                        type="button"
-                        className="btn btn-secondary btn-sm"
-                        onClick={() => setSelectedProject(project)}
-                      >
-                        <span>{content.viewDetails}</span>
-                        <ArrowUpRight size={15} className="btn-arrow" />
-                      </button>
+                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                        <button
+                          type="button"
+                          className="btn btn-secondary btn-sm"
+                          onClick={() => setSelectedProject(project)}
+                        >
+                          <span>{content.viewDetails}</span>
+                          <ArrowUpRight size={15} className="btn-arrow" />
+                        </button>
 
-                      <span className="project-access-hint" title={project.accessNote}>
-                        <Lock size={13} />
-                        <span>Demo on Request</span>
-                      </span>
+                        {project.repoUrl && (
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="btn btn-ghost btn-sm"
+                          >
+                            <GitHubIcon size={15} />
+                            <span>GitHub</span>
+                          </a>
+                        )}
+                      </div>
+
+                      {!project.repoUrl && (
+                        <span className="project-access-hint" title={project.accessNote}>
+                          <Lock size={13} />
+                          <span>Demo on Request</span>
+                        </span>
+                      )}
                     </div>
                   </div>
                 </article>
@@ -189,13 +206,28 @@ export default function Projects({ content }) {
             <h4 style={{ margin: '22px 0 10px', fontSize: '0.95rem', fontWeight: 800 }}>
               {content.stackLabel}
             </h4>
-            <div className="tech-stack-row" style={{ marginBottom: 0 }}>
+            <div className="tech-stack-row" style={{ marginBottom: selectedProject.repoUrl ? '18px' : 0 }}>
               {selectedProject.tech.map((tech) => (
                 <span key={tech} className="tech-tag">
                   {tech}
                 </span>
               ))}
             </div>
+
+            {selectedProject.repoUrl && (
+              <div style={{ paddingTop: '14px', borderTop: '1px solid var(--border)' }}>
+                <a
+                  href={selectedProject.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn btn-primary btn-sm"
+                >
+                  <GitHubIcon size={15} />
+                  <span>Lihat Repository GitHub</span>
+                  <ArrowUpRight size={15} />
+                </a>
+              </div>
+            )}
           </div>
         </div>
       )}
