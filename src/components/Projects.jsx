@@ -1,0 +1,204 @@
+import { useEffect, useState } from 'react';
+import { ArrowUpRight, CheckCircle2, Lock, X } from 'lucide-react';
+import ProjectVisual from './ProjectVisual';
+import Reveal from './Reveal';
+
+export default function Projects({ content }) {
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  const filteredItems =
+    activeFilter === 'all'
+      ? content.items
+      : content.items.filter((item) => item.category === activeFilter);
+
+  const showFeaturedLayout = activeFilter === 'all' && filteredItems.length === 5;
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  return (
+    <section id="projects" className="section">
+      <div className="container">
+        <Reveal>
+          <div className="eyebrow">{content.eyebrow}</div>
+          <h2 className="section-title">{content.title}</h2>
+          <p className="section-subtitle">{content.subtitle}</p>
+        </Reveal>
+
+        <Reveal delay={70}>
+          <div className="filter-bar" role="tablist" aria-label="Project categories">
+            {content.filters.map((filter) => (
+              <button
+                key={filter.id}
+                type="button"
+                role="tab"
+                aria-selected={activeFilter === filter.id}
+                className={`filter-pill ${activeFilter === filter.id ? 'active' : ''}`}
+                onClick={() => setActiveFilter(filter.id)}
+              >
+                {filter.label}
+              </button>
+            ))}
+          </div>
+        </Reveal>
+
+        <div className="projects-grid">
+          {filteredItems.map((project, idx) => {
+            const isFeatured = showFeaturedLayout && idx === 0;
+            return (
+              <Reveal
+                key={project.id}
+                delay={idx * 70}
+                style={isFeatured ? { gridColumn: '1 / -1' } : undefined}
+              >
+                <article className={`project-card ${isFeatured ? 'project-card-featured' : ''}`}>
+                  <div className="project-preview">
+                    <ProjectVisual type={project.previewType} />
+                  </div>
+
+                  <div className="project-body">
+                    <div className="project-top-meta">
+                      <span className="project-badge">{project.badge}</span>
+                      <span className="project-period">{project.period}</span>
+                    </div>
+
+                    <h3 className="project-title">{project.title}</h3>
+                    <p className="project-role">{project.role}</p>
+                    <p className="project-summary">{project.summary}</p>
+
+                    <div className="tech-stack-row">
+                      {project.tech.slice(0, 5).map((tech) => (
+                        <span key={tech} className="tech-tag">
+                          {tech}
+                        </span>
+                      ))}
+                      {project.tech.length > 5 && (
+                        <span className="tech-tag">+{project.tech.length - 5}</span>
+                      )}
+                    </div>
+
+                    <div className="project-footer">
+                      <button
+                        type="button"
+                        className="btn btn-secondary btn-sm"
+                        onClick={() => setSelectedProject(project)}
+                      >
+                        <span>{content.viewDetails}</span>
+                        <ArrowUpRight size={15} className="btn-arrow" />
+                      </button>
+
+                      <span className="project-access-hint" title={project.accessNote}>
+                        <Lock size={13} />
+                        <span>Demo on Request</span>
+                      </span>
+                    </div>
+                  </div>
+                </article>
+              </Reveal>
+            );
+          })}
+        </div>
+      </div>
+
+      {selectedProject && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="modal-project-title"
+          onClick={() => setSelectedProject(null)}
+        >
+          <div className="modal-panel" onClick={(e) => e.stopPropagation()}>
+            <div className="modal-header">
+              <div>
+                <span className="project-badge">{selectedProject.badge}</span>
+                <h3
+                  id="modal-project-title"
+                  style={{ margin: '10px 0 4px', fontSize: '1.45rem', fontWeight: 800 }}
+                >
+                  {selectedProject.title}
+                </h3>
+                <p style={{ margin: 0, color: 'var(--text-muted)', fontWeight: 600, fontSize: '0.9rem' }}>
+                  {content.roleLabel}: {selectedProject.role}
+                </p>
+              </div>
+              <button
+                type="button"
+                className="icon-btn"
+                onClick={() => setSelectedProject(null)}
+                aria-label={content.closeModal}
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div
+              className="project-preview"
+              style={{ borderRadius: '14px', border: '1px solid var(--border)', marginBottom: '16px' }}
+            >
+              <ProjectVisual type={selectedProject.previewType} />
+            </div>
+
+            {selectedProject.accessNote && (
+              <div className="modal-access-banner">
+                <Lock size={15} style={{ color: 'var(--accent)', flexShrink: 0 }} />
+                <span>
+                  <strong>{content.accessLabel}:</strong> {selectedProject.accessNote}
+                </span>
+              </div>
+            )}
+
+            {selectedProject.flow && (
+              <div className="modal-flow-strip">
+                {selectedProject.flow.map((step, i) => (
+                  <div key={step} className="modal-flow-item">
+                    <span className="modal-flow-step">{step}</span>
+                    {i < selectedProject.flow.length - 1 && (
+                      <span className="modal-flow-arrow" aria-hidden="true">→</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <p style={{ margin: '0 0 18px', color: 'var(--text-secondary)' }}>
+              {selectedProject.summary}
+            </p>
+
+            <h4 style={{ margin: '0 0 8px', fontSize: '0.95rem', fontWeight: 800 }}>
+              {content.highlightsLabel}
+            </h4>
+            <ul className="modal-list">
+              {selectedProject.highlights.map((point, idx) => (
+                <li key={idx} style={{ display: 'flex', gap: '10px', alignItems: 'flex-start' }}>
+                  <CheckCircle2
+                    size={17}
+                    style={{ color: 'var(--accent)', flexShrink: 0, marginTop: '4px' }}
+                  />
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+
+            <h4 style={{ margin: '22px 0 10px', fontSize: '0.95rem', fontWeight: 800 }}>
+              {content.stackLabel}
+            </h4>
+            <div className="tech-stack-row" style={{ marginBottom: 0 }}>
+              {selectedProject.tech.map((tech) => (
+                <span key={tech} className="tech-tag">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

@@ -1,16 +1,46 @@
-# React + Vite
+# Laras Agustin — Professional Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Portofolio web interaktif **Laras Agustin** — Lulusan D3 Teknik Informatika Politeknik Negeri Indramayu (IPK 3,89/4,00), berpengalaman sebagai Web Developer Intern di PT. Grage Media Technology, dan saat ini aktif sebagai **Staff IT (PHP Programmer) Intern di PT. Gistex**.
 
-Currently, two official plugins are available:
+## Fitur Utama
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **Bilingual (`ID / EN`)**: Penggantian bahasa instan antara Bahasa Indonesia dan Bahasa Inggris.
+- **Light & Dark Mode**: Tema terang dan gelap yang tersimpan otomatis di browser (`localStorage`).
+- **Hero Canvas Interaktif**: Animasi gelombang mengalir (*flowing silk waves*) dan partikel konstelasi responsif terhadap kursor.
+- **Proyek & Studi Kasus**: Filter kategori (`Sistem Perusahaan`, `WebGIS`, `UI/UX`), pratinjau antarmuka SVG beranimasi, serta modal studi kasus dengan alur sistem.
+- **Hub Karier & Organisasi Berbasis Tab**: Pengalaman Kerja, Pendidikan & Sertifikasi, dan Organisasi & Public Speaking.
+- **Kontak Cepat**: Integrasi langsung ke **WhatsApp** dan **Gmail Web Compose**, plus salin alamat email sekali klik.
 
-## React Compiler
+## Proyek Unggulan yang Ditampilkan
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Proyek | Peran | Teknologi Utama |
+| :--- | :--- | :--- |
+| **Sistem IT Asset Inventory & Peminjaman Karyawan (PT. Gistex)** | Staff IT (PHP Programmer) | PHP, MySQL, JavaScript, Bootstrap |
+| **WebGIS Pemetaan Dampak Bencana Hidrometeorologi** | Fullstack & GIS Specialist | Laravel, Leaflet.js, QGIS, GeoJSON, MySQL |
+| **Website Koperasi Desa Merah Putih** | Web Developer | PHP, Laravel, MySQL, Bootstrap |
+| **Sistem Perpustakaan & BK SMK Samudra Nusantara** | Web Developer | PHP, MySQL, JavaScript, Bootstrap (RBAC) |
+| **Website Undangan Digital Interaktif** | Frontend & UI/UX Designer | HTML5, CSS3, JavaScript, Bootstrap, PHP |
 
-## Expanding the Oxlint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- **Frontend**: React 19, Vite 5, Lucide Icons, HTML5 Canvas, Custom CSS3 Design System
+- **Tipografi**: Plus Jakarta Sans & JetBrains Mono
+
+## Menjalankan Secara Lokal
+
+```bash
+# 1. Install dependencies
+npm install
+
+# 2. Jalankan development server
+npm run dev
+
+# 3. Build untuk produksi
+npm run build
+```
+
+## Kontak
+
+- **Email**: `agstiin0128@gmail.com`
+- **GitHub**: [github.com/larasagustin](https://github.com/larasagustin)
+- **Lokasi**: Indramayu / Bandung, Jawa Barat

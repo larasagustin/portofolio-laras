@@ -1,0 +1,185 @@
+import { useState } from 'react';
+import {
+  Award,
+  Briefcase,
+  GraduationCap,
+  MapPin,
+  Mic,
+  ShieldCheck,
+  Trophy,
+  Users,
+} from 'lucide-react';
+import Reveal from './Reveal';
+
+const TAB_ICONS = {
+  work: Briefcase,
+  education: GraduationCap,
+  leadership: Users,
+};
+
+export default function ExperienceSection({ content }) {
+  const [activeTab, setActiveTab] = useState('work');
+
+  return (
+    <section id="experience" className="section section-muted">
+      <div className="container">
+        <Reveal>
+          <div className="eyebrow">{content.eyebrow}</div>
+          <h2 className="section-title">{content.title}</h2>
+          <p className="section-subtitle">{content.subtitle}</p>
+        </Reveal>
+
+        <Reveal delay={70}>
+          <div className="career-tabs" role="tablist" aria-label="Career and leadership tabs">
+            {content.tabs.map((tab) => {
+              const Icon = TAB_ICONS[tab.id] || Briefcase;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === tab.id}
+                  className={`career-tab-btn ${activeTab === tab.id ? 'active' : ''}`}
+                  onClick={() => setActiveTab(tab.id)}
+                >
+                  <Icon size={16} />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </Reveal>
+
+        {activeTab === 'work' && (
+          <div key="work" className="career-panel career-two-col">
+            {content.workItems.map((item) => (
+              <article
+                key={item.company}
+                className="timeline-card"
+                style={
+                  item.featured
+                    ? { gridColumn: '1 / -1', borderColor: 'var(--accent-border)' }
+                    : undefined
+                }
+              >
+                <div className="timeline-top">
+                  <h3 className="timeline-org">{item.company}</h3>
+                  <span className="timeline-period">{item.period}</span>
+                </div>
+                <div className="timeline-role">
+                  {item.role} •{' '}
+                  <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontWeight: 500 }}>
+                    <MapPin size={13} />
+                    {item.location}
+                  </span>
+                </div>
+                <ul className="bullet-list">
+                  {item.points.map((pt, idx) => (
+                    <li key={idx}>{pt}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        )}
+
+        {activeTab === 'education' && (
+          <div key="education" className="career-panel career-two-col">
+            <div style={{ display: 'grid', gap: '20px' }}>
+              <article className="timeline-card">
+                <div className="timeline-top">
+                  <h3 className="timeline-org">{content.education.school}</h3>
+                  <span className="timeline-period">{content.education.period}</span>
+                </div>
+                <div className="timeline-role">
+                  {content.education.degree} • {content.education.location}
+                </div>
+                <div className="gpa-pill">
+                  <Award size={15} />
+                  <span>{content.education.gpa}</span>
+                </div>
+              </article>
+
+              <article className="timeline-card" style={{ borderColor: 'var(--accent-border)' }}>
+                <div style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                  <div
+                    style={{
+                      width: '40px',
+                      height: '40px',
+                      borderRadius: '11px',
+                      background: 'var(--highlight-soft)',
+                      color: 'var(--highlight)',
+                      display: 'grid',
+                      placeItems: 'center',
+                      flexShrink: 0,
+                    }}
+                  >
+                    <Trophy size={20} />
+                  </div>
+                  <div>
+                    <div style={{ fontWeight: 800, fontSize: '0.98rem', marginBottom: '3px' }}>
+                      {content.achievement.title}
+                    </div>
+                    <div style={{ fontSize: '0.82rem', fontWeight: 700, color: 'var(--accent)', marginBottom: '6px' }}>
+                      {content.achievement.issuer}
+                    </div>
+                    <p style={{ margin: 0, fontSize: '0.88rem', color: 'var(--text-secondary)' }}>
+                      {content.achievement.desc}
+                    </p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <article className="timeline-card">
+              <div className="cert-list">
+                {content.certifications.map((cert) => (
+                  <div key={cert.title} className="cert-item">
+                    <ShieldCheck
+                      size={18}
+                      style={{ color: 'var(--accent)', flexShrink: 0, marginTop: '2px' }}
+                    />
+                    <div>
+                      <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>{cert.title}</div>
+                      <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+                        {cert.issuer}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </article>
+          </div>
+        )}
+
+        {activeTab === 'leadership' && (
+          <div key="leadership" className="career-panel career-two-col">
+            {content.leadershipItems.map((item, idx) => (
+              <article key={item.org} className="timeline-card">
+                <div className="timeline-top">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+                    <div className="skill-icon-box" style={{ width: '36px', height: '36px' }}>
+                      {idx % 2 === 0 ? <Mic size={17} /> : <Users size={17} />}
+                    </div>
+                    <h3 className="timeline-org">{item.org}</h3>
+                  </div>
+                  <span className="timeline-period">{item.period}</span>
+                </div>
+
+                <div className="timeline-role" style={{ marginTop: '8px' }}>
+                  {item.role}
+                </div>
+
+                <ul className="bullet-list">
+                  {item.points.map((pt, pIdx) => (
+                    <li key={pIdx}>{pt}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
