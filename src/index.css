@@ -1371,6 +1371,30 @@ textarea {
   gap: 24px;
 }
 
+.college-subhead {
+  margin: 0 0 18px;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.college-subhead::before {
+  content: '';
+  width: 14px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--accent);
+}
+
+.projects-grid-three {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
 .project-card {
   position: relative;
   background: var(--bg-elevated);
@@ -2366,6 +2390,7 @@ textarea {
   }
 
   .projects-grid,
+  .projects-grid-three,
   .skills-grid,
   .metrics-strip,
   .project-card-featured,

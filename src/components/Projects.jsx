@@ -9,12 +9,18 @@ export default function Projects({ content }) {
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeShotIdx, setActiveShotIdx] = useState(0);
 
-  const filteredItems =
-    activeFilter === 'all'
-      ? content.items
-      : content.items.filter((item) => item.category === activeFilter);
+  const primaryItems = content.items.filter((item) => item.category !== 'college');
+  const collegeItems = content.items.filter((item) => item.category === 'college');
 
-  const showFeaturedLayout = activeFilter === 'all' && filteredItems.length === 5;
+  const filteredPrimary =
+    activeFilter === 'all'
+      ? primaryItems
+      : primaryItems.filter((item) => item.category === activeFilter);
+
+  const filteredCollege =
+    activeFilter === 'all' || activeFilter === 'college' ? collegeItems : [];
+
+  const showFeaturedLayout = activeFilter === 'all' && filteredPrimary.length === 5;
 
   const openModal = (project) => {
     setActiveShotIdx(0);
@@ -30,6 +36,91 @@ export default function Projects({ content }) {
   }, []);
 
   const baseUrl = import.meta.env.BASE_URL;
+
+  const renderCard = (project, idx, isFeatured = false) => {
+    const thumb = project.screenshots?.[0];
+
+    return (
+      <Reveal
+        key={project.id}
+        delay={idx * 70}
+        style={isFeatured ? { gridColumn: '1 / -1' } : undefined}
+      >
+        <article className={`project-card ${isFeatured ? 'project-card-featured' : ''}`}>
+          <div
+            className={`project-preview ${thumb ? 'project-preview-photo' : ''}`}
+            onClick={() => openModal(project)}
+            style={{ cursor: 'pointer' }}
+          >
+            {thumb ? (
+              <img
+                src={`${baseUrl}${thumb.src}`}
+                alt={`${project.title} — ${thumb.label}`}
+                className="project-thumb-img"
+                loading="lazy"
+              />
+            ) : (
+              <ProjectVisual type={project.previewType} />
+            )}
+          </div>
+
+          <div className="project-body">
+            <div className="project-top-meta">
+              <span className="project-badge">{project.badge}</span>
+              <span className="project-period">{project.period}</span>
+            </div>
+
+            <h3 className="project-title">{project.title}</h3>
+            <p className="project-role">{project.role}</p>
+            <p className="project-summary">{project.summary}</p>
+
+            <div className="tech-stack-row">
+              {project.tech.slice(0, 5).map((tech) => (
+                <span key={tech} className="tech-tag">
+                  {tech}
+                </span>
+              ))}
+              {project.tech.length > 5 && (
+                <span className="tech-tag">+{project.tech.length - 5}</span>
+              )}
+            </div>
+
+            <div className="project-footer">
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                <button
+                  type="button"
+                  className="btn btn-secondary btn-sm"
+                  onClick={() => openModal(project)}
+                >
+                  <span>{content.viewDetails}</span>
+                  <ArrowUpRight size={15} className="btn-arrow" />
+                </button>
+
+                {project.repoUrl && (
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn-ghost btn-sm"
+                  >
+                    <GitHubIcon size={15} />
+                    <span>GitHub</span>
+                  </a>
+                )}
+              </div>
+
+              {!project.repoUrl && (
+                <span className="project-access-hint" title={project.accessNote}>
+                  <Lock size={13} />
+                  <span>Demo on Request</span>
+                </span>
+              )}
+            </div>
+          </div>
+        </article>
+      </Reveal>
+    );
+  };
 
   return (
     <section id="projects" className="section">
@@ -57,93 +148,24 @@ export default function Projects({ content }) {
           </div>
         </Reveal>
 
-        <div className="projects-grid">
-          {filteredItems.map((project, idx) => {
-            const isFeatured = showFeaturedLayout && idx === 0;
-            const thumb = project.screenshots?.[0];
+        {filteredPrimary.length > 0 && (
+          <div className="projects-grid">
+            {filteredPrimary.map((project, idx) =>
+              renderCard(project, idx, showFeaturedLayout && idx === 0)
+            )}
+          </div>
+        )}
 
-            return (
-              <Reveal
-                key={project.id}
-                delay={idx * 70}
-                style={isFeatured ? { gridColumn: '1 / -1' } : undefined}
-              >
-                <article className={`project-card ${isFeatured ? 'project-card-featured' : ''}`}>
-                  <div
-                    className={`project-preview ${thumb ? 'project-preview-photo' : ''}`}
-                    onClick={() => openModal(project)}
-                    style={{ cursor: 'pointer' }}
-                  >
-                    {thumb ? (
-                      <img
-                        src={`${baseUrl}${thumb.src}`}
-                        alt={`${project.title} — ${thumb.label}`}
-                        className="project-thumb-img"
-                        loading="lazy"
-                      />
-                    ) : (
-                      <ProjectVisual type={project.previewType} />
-                    )}
-                  </div>
-
-                  <div className="project-body">
-                    <div className="project-top-meta">
-                      <span className="project-badge">{project.badge}</span>
-                      <span className="project-period">{project.period}</span>
-                    </div>
-
-                    <h3 className="project-title">{project.title}</h3>
-                    <p className="project-role">{project.role}</p>
-                    <p className="project-summary">{project.summary}</p>
-
-                    <div className="tech-stack-row">
-                      {project.tech.slice(0, 5).map((tech) => (
-                        <span key={tech} className="tech-tag">
-                          {tech}
-                        </span>
-                      ))}
-                      {project.tech.length > 5 && (
-                        <span className="tech-tag">+{project.tech.length - 5}</span>
-                      )}
-                    </div>
-
-                    <div className="project-footer">
-                      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                        <button
-                          type="button"
-                          className="btn btn-secondary btn-sm"
-                          onClick={() => openModal(project)}
-                        >
-                          <span>{content.viewDetails}</span>
-                          <ArrowUpRight size={15} className="btn-arrow" />
-                        </button>
-
-                        {project.repoUrl && (
-                          <a
-                            href={project.repoUrl}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="btn btn-ghost btn-sm"
-                          >
-                            <GitHubIcon size={15} />
-                            <span>GitHub</span>
-                          </a>
-                        )}
-                      </div>
-
-                      {!project.repoUrl && (
-                        <span className="project-access-hint" title={project.accessNote}>
-                          <Lock size={13} />
-                          <span>Demo on Request</span>
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                </article>
-              </Reveal>
-            );
-          })}
-        </div>
+        {filteredCollege.length > 0 && (
+          <div style={{ marginTop: filteredPrimary.length > 0 ? '44px' : 0 }}>
+            <Reveal>
+              <h3 className="college-subhead">{content.collegeSectionTitle}</h3>
+            </Reveal>
+            <div className="projects-grid-three">
+              {filteredCollege.map((project, idx) => renderCard(project, idx, false))}
+            </div>
+          </div>
+        )}
       </div>
 
       {selectedProject && (

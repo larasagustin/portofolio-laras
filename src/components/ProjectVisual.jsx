@@ -147,6 +147,79 @@ export default function ProjectVisual({ type }) {
     );
   }
 
+  if (type === 'pkl') {
+    return (
+      <svg viewBox="0 0 360 180" width="100%" height="100%" aria-hidden="true">
+        <rect x="6" y="6" width="348" height="168" rx="12" fill="var(--bg-elevated)" stroke="var(--border)" />
+        <rect x="16" y="16" width="328" height="28" rx="7" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <rect x="26" y="24" width="120" height="12" rx="4" fill="#0f766e" />
+        <text x="242" y="33" fontSize="8" fontWeight="700" fill="var(--text-muted)">SMKN 1 INDRAMAYU</text>
+        <rect x="16" y="54" width="104" height="110" rx="8" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <text x="26" y="72" fontSize="8" fontWeight="700" fill="var(--text)">SISWA PKL</text>
+        <rect x="26" y="82" width="84" height="8" rx="4" fill="#0f766e" opacity="0.7" />
+        <rect x="26" y="98" width="72" height="8" rx="4" fill="var(--border-strong)" />
+        <rect x="26" y="114" width="78" height="8" rx="4" fill="var(--border-strong)" />
+        <rect x="130" y="54" width="214" height="110" rx="8" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <text x="142" y="72" fontSize="8" fontWeight="700" fill="var(--text)">KEGIATAN &amp; PENEMPATAN</text>
+        <rect x="142" y="84" width="190" height="18" rx="5" fill="var(--bg-elevated)" />
+        <rect x="142" y="108" width="190" height="18" rx="5" fill="var(--bg-elevated)" />
+        <rect x="142" y="132" width="190" height="18" rx="5" fill="var(--bg-elevated)" />
+        <circle cx="320" cy="93" r="4" fill="#10b981" />
+        <circle cx="320" cy="117" r="4" fill="#10b981" />
+        <circle cx="320" cy="141" r="4" fill="#f59e0b" />
+      </svg>
+    );
+  }
+
+  if (type === 'iot') {
+    return (
+      <svg viewBox="0 0 360 180" width="100%" height="100%" aria-hidden="true">
+        <rect x="6" y="6" width="348" height="168" rx="12" fill="var(--bg-elevated)" stroke="var(--border)" />
+        <rect x="16" y="16" width="160" height="148" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <text x="28" y="36" fontSize="8" fontWeight="700" fill="var(--text)" fontFamily="JetBrains Mono, monospace">WEB CONTROL</text>
+        <rect x="28" y="48" width="136" height="32" rx="7" fill="var(--bg-elevated)" stroke="var(--border)" />
+        <text x="38" y="67" fontSize="8" fontWeight="700" fill="#0f766e">JADWAL: 08:00 &amp; 17:00</text>
+        <rect x="28" y="90" width="136" height="28" rx="7" fill="#0f766e" />
+        <text x="54" y="107" fontSize="8.5" fontWeight="700" fill="#ffffff">BERI PAKAN</text>
+        <circle cx="152" cy="33" r="4.5" fill="#10b981">
+          <animate attributeName="opacity" values="1;0.3;1" dur="1.8s" repeatCount="indefinite" />
+        </circle>
+        <rect x="186" y="16" width="158" height="148" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <text x="198" y="36" fontSize="8" fontWeight="700" fill="var(--text-muted)">STATUS SENSOR</text>
+        <rect x="204" y="54" width="122" height="12" rx="6" fill="var(--border)" />
+        <rect x="204" y="54" width="94" height="12" rx="6" fill="#0f766e" />
+        <text x="204" y="84" fontSize="7.5" fill="var(--text-secondary)">Kapasitas Pakan: 78%</text>
+        <rect x="204" y="100" width="122" height="48" rx="8" fill="var(--bg-elevated)" stroke="var(--border)" />
+        <text x="216" y="122" fontSize="7.5" fontWeight="700" fill="var(--text)">Web Interface (My Role)</text>
+        <text x="216" y="136" fontSize="7" fill="var(--text-muted)">IoT Hardware: Team</text>
+      </svg>
+    );
+  }
+
+  if (type === 'presensi') {
+    return (
+      <svg viewBox="0 0 360 180" width="100%" height="100%" aria-hidden="true">
+        <rect x="6" y="6" width="348" height="168" rx="12" fill="var(--bg-elevated)" stroke="var(--border)" />
+        <rect x="16" y="16" width="150" height="148" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <circle cx="91" cy="76" r="34" fill="rgba(15, 118, 110, 0.14)" stroke="#0f766e" strokeWidth="1.5" strokeDasharray="4 3" />
+        <circle cx="91" cy="76" r="14" fill="rgba(15, 118, 110, 0.25)" />
+        <circle cx="91" cy="76" r="5.5" fill="#0f766e">
+          <animate attributeName="r" values="5;8;5" dur="2.2s" repeatCount="indefinite" />
+        </circle>
+        <text x="48" y="134" fontSize="8" fontWeight="700" fill="#0f766e" fontFamily="JetBrains Mono, monospace">GPS VERIFIED</text>
+        <rect x="176" y="16" width="168" height="148" rx="10" fill="var(--bg-subtle)" stroke="var(--border)" />
+        <text x="188" y="36" fontSize="8" fontWeight="700" fill="var(--text)">DASHBOARD PRESENSI</text>
+        <rect x="188" y="48" width="144" height="26" rx="6" fill="var(--bg-elevated)" />
+        <rect x="196" y="57" width="68" height="7" rx="3" fill="#0f766e" />
+        <rect x="188" y="82" width="144" height="26" rx="6" fill="var(--bg-elevated)" />
+        <rect x="196" y="91" width="84" height="7" rx="3" fill="#0284c7" />
+        <rect x="188" y="116" width="144" height="34" rx="6" fill="var(--bg-elevated)" />
+        <text x="198" y="132" fontSize="7" fontWeight="700" fill="var(--text)">Laravel Web + MySQL</text>
+        <text x="198" y="143" fontSize="6.5" fill="var(--text-muted)">Mobile App: Team</text>
+      </svg>
+    );
+  }
+
   return (
     <svg viewBox="0 0 360 180" width="100%" height="100%" aria-hidden="true">
       <rect x="6" y="6" width="348" height="168" rx="12" fill="var(--bg-elevated)" stroke="var(--border)" />
