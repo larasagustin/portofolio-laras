@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   Award,
   Briefcase,
@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Trophy,
   Users,
+  X,
 } from 'lucide-react';
 import Reveal from './Reveal';
 
@@ -19,6 +20,15 @@ const TAB_ICONS = {
 
 export default function ExperienceSection({ content }) {
   const [activeTab, setActiveTab] = useState('work');
+  const [zoomPhoto, setZoomPhoto] = useState(null);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setZoomPhoto(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   return (
     <section id="experience" className="section section-muted">
@@ -187,10 +197,15 @@ export default function ExperienceSection({ content }) {
                 </h3>
                 <div className="activity-gallery-grid">
                   {content.activities.map((act) => (
-                    <figure key={act.src} className="activity-photo-card">
+                    <figure
+                      key={act.src}
+                      className="activity-photo-card"
+                      style={{ cursor: 'pointer' }}
+                      onClick={() => setZoomPhoto(act)}
+                    >
                       <div className="activity-photo-frame">
                         <img
-                          src={`${import.meta.env.BASE_URL}${act.src}`}
+                          src={`${import.meta.env.BASE_URL}${act.src}?v=2`}
                           alt={act.title}
                           className="activity-photo-img"
                           loading="lazy"
@@ -208,6 +223,34 @@ export default function ExperienceSection({ content }) {
           </div>
         )}
       </div>
+
+      {zoomPhoto && (
+        <div
+          className="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setZoomPhoto(null)}
+        >
+          <div className="modal-panel" style={{ maxWidth: '680px', padding: '20px' }} onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '12px' }}>
+              <div>
+                <div style={{ fontWeight: 800, fontSize: '1.05rem' }}>{zoomPhoto.title}</div>
+                <div style={{ fontSize: '0.84rem', color: 'var(--text-muted)' }}>{zoomPhoto.sub}</div>
+              </div>
+              <button type="button" className="icon-btn" onClick={() => setZoomPhoto(null)} aria-label="Close">
+                <X size={18} />
+              </button>
+            </div>
+            <div style={{ borderRadius: '12px', overflow: 'hidden', background: '#0f172a' }}>
+              <img
+                src={`${import.meta.env.BASE_URL}${zoomPhoto.src}?v=2`}
+                alt={zoomPhoto.title}
+                style={{ width: '100%', maxHeight: '72vh', objectFit: 'contain', display: 'block' }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
