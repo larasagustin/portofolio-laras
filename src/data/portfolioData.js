@@ -51,7 +51,7 @@ export const CONTENT = {
         'WebGIS & Spatial Data Specialist',
       ],
       subheadline:
-        'Lulusan D3 Teknik Informatika Polindra (IPK 3,89/4,00) & Staff IT (PHP Programmer) Intern di PT. Gistex. Membangun sistem operasional perusahaan, aplikasi Laravel, dan WebGIS.',
+        'Lulusan D3 Teknik Informatika Politeknik Negeri Indramayu (IPK 3,89/4,00) & Staff IT (PHP Programmer) Intern di PT. Gistex. Membangun sistem operasional perusahaan, aplikasi Laravel, dan WebGIS.',
       primaryCta: 'Lihat Proyek',
       secondaryCta: 'Hubungi Saya',
       copiedEmail: 'Tersalin!',
@@ -334,7 +334,7 @@ export const CONTENT = {
           ],
         },
         {
-          org: 'Himatif Polindra',
+          org: 'Himatif Politeknik Negeri Indramayu',
           role: 'Ketua Subdivisi Keakraban',
           period: '2024 – 2025',
           points: [
@@ -424,7 +424,7 @@ export const CONTENT = {
         'WebGIS & Spatial Data Specialist',
       ],
       subheadline:
-        'D3 Informatics Engineering graduate from Polindra (GPA 3.89/4.00) & Staff IT (PHP Programmer) Intern at PT. Gistex. Building enterprise systems, Laravel apps, and WebGIS platforms.',
+        'D3 Informatics Engineering graduate from Politeknik Negeri Indramayu (GPA 3.89/4.00) & Staff IT (PHP Programmer) Intern at PT. Gistex. Building enterprise systems, Laravel apps, and WebGIS platforms.',
       primaryCta: 'View Projects',
       secondaryCta: 'Contact Me',
       copiedEmail: 'Copied!',
@@ -688,13 +688,13 @@ export const CONTENT = {
         {
           src: 'activities/porseni-volleyball.jpg',
           title: '1st Place PORSENI 2024',
-          sub: 'Inter-Department Women’s Volleyball Polindra',
+          sub: 'Inter-Department Women’s Volleyball Politeknik Negeri Indramayu',
         },
       ],
       achievement: {
         title: "1st Place — Campus-Wide Women's Volleyball 2024",
         issuer: 'Politeknik Negeri Indramayu',
-        desc: 'Won 1st place representing the class team across departments at Polindra.',
+        desc: 'Won 1st place representing the class team across departments at Politeknik Negeri Indramayu.',
       },
       leadershipItems: [
         {
@@ -707,7 +707,7 @@ export const CONTENT = {
           ],
         },
         {
-          org: 'Himatif Polindra',
+          org: 'Himatif Politeknik Negeri Indramayu',
           role: 'Head of Student Engagement',
           period: '2024 – 2025',
           points: [
