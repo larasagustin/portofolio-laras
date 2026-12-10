@@ -323,9 +323,14 @@ export const CONTENT = {
           sub: 'Pelatihan AI untuk Guru SMK Samudra Nusantara',
         },
         {
-          src: 'activities/bpbd-team.jpg',
-          title: 'Verifikasi Mitra BPBD',
-          sub: 'Presentasi WebGIS di BPBD Kabupaten Indramayu',
+          src: 'activities/bpbd-combo.jpg',
+          title: 'Demonstrasi & Verifikasi BPBD',
+          sub: 'Presentasi & Verifikasi WebGIS Bencana di BPBD Kab. Indramayu',
+          photos: [
+            { src: 'activities/bpbd-demo.jpg', label: 'Demonstrasi WebGIS' },
+            { src: 'activities/bpbd-team.jpg', label: 'Foto Tim & BPBD' },
+            { src: 'activities/bpbd-combo.jpg', label: 'Gabungan' },
+          ],
         },
         {
           src: 'activities/porseni-volleyball.jpg',
@@ -711,9 +716,14 @@ export const CONTENT = {
           sub: 'Training educators at SMK Samudra Nusantara',
         },
         {
-          src: 'activities/bpbd-team.jpg',
-          title: 'BPBD Partner Verification',
-          sub: 'WebGIS Presentation at BPBD Indramayu',
+          src: 'activities/bpbd-combo.jpg',
+          title: 'BPBD Demo & Verification',
+          sub: 'Live WebGIS Disaster Presentation & Verification at BPBD Indramayu',
+          photos: [
+            { src: 'activities/bpbd-demo.jpg', label: 'Live WebGIS Demo' },
+            { src: 'activities/bpbd-team.jpg', label: 'Team & BPBD Photo' },
+            { src: 'activities/bpbd-combo.jpg', label: 'Combined View' },
+          ],
         },
         {
           src: 'activities/porseni-volleyball.jpg',
