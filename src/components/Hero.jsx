@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ArrowRight, Check, Code2, Copy, Globe2, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, Check, Code2, Copy, Download, Globe2, Mail, MapPin } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 import GitHubIcon from './GitHubIcon';
 import { GmailIcon, WhatsAppIcon } from './SocialIcons';
@@ -64,7 +64,16 @@ export default function Hero({ content, metrics, lang, theme }) {
                 <ArrowRight size={17} className="btn-arrow" />
               </a>
 
-              <a href="#contact" className="btn btn-secondary">
+              <a
+                href={`${import.meta.env.BASE_URL}CV_Laras_Agustin.pdf`}
+                download="CV_Laras_Agustin_AMdKom.pdf"
+                className="btn btn-secondary"
+              >
+                <Download size={16} />
+                <span>{lang === 'id' ? 'Download CV' : 'Download CV'}</span>
+              </a>
+
+              <a href="#contact" className="btn btn-ghost">
                 <Mail size={16} />
                 <span>{content.secondaryCta}</span>
               </a>
