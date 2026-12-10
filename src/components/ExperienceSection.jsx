@@ -189,38 +189,38 @@ export default function ExperienceSection({ content }) {
                 </article>
               ))}
             </div>
-
-            {content.activities && (
-              <div style={{ marginTop: '28px' }}>
-                <h3 style={{ margin: '0 0 14px', fontSize: '1.05rem', fontWeight: 800 }}>
-                  {content.galleryTitle}
-                </h3>
-                <div className="activity-gallery-grid">
-                  {content.activities.map((act) => (
-                    <figure
-                      key={act.src}
-                      className="activity-photo-card"
-                      style={{ cursor: 'pointer' }}
-                      onClick={() => setZoomPhoto(act)}
-                    >
-                      <div className="activity-photo-frame">
-                        <img
-                          src={`${import.meta.env.BASE_URL}${act.src}?v=2`}
-                          alt={act.title}
-                          className="activity-photo-img"
-                          loading="lazy"
-                        />
-                      </div>
-                      <figcaption className="activity-photo-caption">
-                        <div style={{ fontWeight: 800, fontSize: '0.92rem' }}>{act.title}</div>
-                        <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{act.sub}</div>
-                      </figcaption>
-                    </figure>
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
+        )}
+
+        {content.activities && (
+          <Reveal delay={100} style={{ marginTop: '36px' }}>
+            <h3 style={{ margin: '0 0 16px', fontSize: '1.12rem', fontWeight: 800 }}>
+              {content.galleryTitle}
+            </h3>
+            <div className="activity-gallery-grid">
+              {content.activities.map((act) => (
+                <figure
+                  key={act.src}
+                  className="activity-photo-card"
+                  style={{ cursor: 'pointer' }}
+                  onClick={() => setZoomPhoto(act)}
+                >
+                  <div className="activity-photo-frame">
+                    <img
+                      src={`${import.meta.env.BASE_URL}${act.src}?v=3`}
+                      alt={act.title}
+                      className="activity-photo-img"
+                      loading="lazy"
+                    />
+                  </div>
+                  <figcaption className="activity-photo-caption">
+                    <div style={{ fontWeight: 800, fontSize: '0.92rem' }}>{act.title}</div>
+                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>{act.sub}</div>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </Reveal>
         )}
       </div>
 
@@ -243,7 +243,7 @@ export default function ExperienceSection({ content }) {
             </div>
             <div style={{ borderRadius: '12px', overflow: 'hidden', background: '#0f172a' }}>
               <img
-                src={`${import.meta.env.BASE_URL}${zoomPhoto.src}?v=2`}
+                src={`${import.meta.env.BASE_URL}${zoomPhoto.src}?v=3`}
                 alt={zoomPhoto.title}
                 style={{ width: '100%', maxHeight: '72vh', objectFit: 'contain', display: 'block' }}
               />

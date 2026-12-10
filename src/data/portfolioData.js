@@ -300,8 +300,23 @@ export const CONTENT = {
           issuer: 'Politeknik Negeri Indramayu',
         },
       ],
-      galleryTitle: 'Dokumentasi Kegiatan & Prestasi',
+      galleryTitle: 'Dokumentasi Kelulusan, Organisasi & Prestasi',
       activities: [
+        {
+          src: 'activities/wisuda-cumlaude.jpg',
+          title: 'Lulus Cumlaude (IPK 3,89)',
+          sub: 'Wisuda D3 Teknik Informatika Politeknik Negeri Indramayu',
+        },
+        {
+          src: 'activities/mc-himatif.jpg',
+          title: 'Master of Ceremony (MC)',
+          sub: 'Memandu Acara Resmi Himpunan Mahasiswa Teknik Informatika',
+        },
+        {
+          src: 'activities/talkshow-himatif.jpg',
+          title: 'Pemateri Talkshow Mahasiswa',
+          sub: 'Berbagi Strategi Perkuliahan & Prospek Karir Bidang IT',
+        },
         {
           src: 'activities/ai-speaker.jpg',
           title: 'Pemateri AI Workshop',
@@ -310,12 +325,12 @@ export const CONTENT = {
         {
           src: 'activities/bpbd-team.jpg',
           title: 'Verifikasi Mitra BPBD',
-          sub: 'Presentasi WebGIS di BPBD Kab. Indramayu',
+          sub: 'Presentasi WebGIS di BPBD Kabupaten Indramayu',
         },
         {
           src: 'activities/porseni-volleyball.jpg',
           title: 'Juara 1 Voli PORSENI 2024',
-          sub: 'Kompetisi Antar-Jurusan Politeknik Negeri Indramayu',
+          sub: 'Pengalungan Medali Juara 1 Antar-Jurusan Politeknik Negeri Indramayu',
         },
       ],
       achievement: {
@@ -673,8 +688,23 @@ export const CONTENT = {
           issuer: 'Politeknik Negeri Indramayu',
         },
       ],
-      galleryTitle: 'Activity & Achievement Highlights',
+      galleryTitle: 'Graduation, Organization & Achievement Gallery',
       activities: [
+        {
+          src: 'activities/wisuda-cumlaude.jpg',
+          title: 'Cumlaude Graduate (GPA 3.89)',
+          sub: 'D3 Informatics Graduation — Politeknik Negeri Indramayu',
+        },
+        {
+          src: 'activities/mc-himatif.jpg',
+          title: 'Master of Ceremony (MC)',
+          sub: 'Hosting Official Informatics Student Association Events',
+        },
+        {
+          src: 'activities/talkshow-himatif.jpg',
+          title: 'IT Career Talkshow Speaker',
+          sub: 'Sharing Campus Strategy & IT Career Paths with New Students',
+        },
         {
           src: 'activities/ai-speaker.jpg',
           title: 'AI Workshop Speaker',
@@ -688,7 +718,7 @@ export const CONTENT = {
         {
           src: 'activities/porseni-volleyball.jpg',
           title: '1st Place PORSENI 2024',
-          sub: 'Inter-Department Women’s Volleyball Politeknik Negeri Indramayu',
+          sub: 'Gold Medal Ceremony — Politeknik Negeri Indramayu',
         },
       ],
       achievement: {
