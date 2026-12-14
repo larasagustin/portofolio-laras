@@ -43,7 +43,7 @@ export default function App() {
       <main>
         <Hero content={content.hero} metrics={content.metrics} lang={lang} theme={theme} />
         <AboutSection content={content.about} lang={lang} />
-        <Projects content={content.projects} />
+        <Projects content={content.projects} lang={lang} />
         <ExperienceSection content={content.experience} />
         <SkillsSection content={content.skills} />
         <ContactSection content={content.contact} lang={lang} />

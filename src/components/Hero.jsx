@@ -89,7 +89,7 @@ export default function Hero({ content, metrics, lang, theme }) {
                 className="social-icon-pill"
                 title={`WhatsApp: ${PROFILE.phoneDisplay}`}
               >
-                <WhatsAppIcon size={17} color="#25D366" />
+                <WhatsAppIcon size={16} color="#25D366" />
                 <span>WhatsApp</span>
               </a>
 
@@ -100,7 +100,7 @@ export default function Hero({ content, metrics, lang, theme }) {
                 className="social-icon-pill"
                 title={`Gmail: ${PROFILE.email}`}
               >
-                <GmailIcon size={16} />
+                <GmailIcon size={15} />
                 <span>Gmail</span>
               </a>
 
@@ -111,7 +111,7 @@ export default function Hero({ content, metrics, lang, theme }) {
                 className="social-icon-pill"
                 title={PROFILE.githubHandle}
               >
-                <GitHubIcon size={16} />
+                <GitHubIcon size={15} />
                 <span>GitHub</span>
               </a>
 
@@ -121,12 +121,12 @@ export default function Hero({ content, metrics, lang, theme }) {
                 onClick={handleCopyEmail}
                 title={PROFILE.email}
               >
-                {copied ? <Check size={15} style={{ color: 'var(--accent)' }} /> : <Copy size={15} />}
-                <span>{copied ? content.copiedEmail : 'Email'}</span>
+                {copied ? <Check size={14} style={{ color: 'var(--accent)' }} /> : <Copy size={14} />}
+                <span>{copied ? content.copiedEmail : lang === 'id' ? 'Salin Email' : 'Copy Email'}</span>
               </button>
 
-              <span className="social-icon-pill" style={{ cursor: 'default' }}>
-                <MapPin size={15} style={{ color: 'var(--accent)' }} />
+              <span className="hero-loc-badge" title={PROFILE.location}>
+                <MapPin size={14} style={{ color: 'var(--accent)' }} />
                 <span>Bandung</span>
               </span>
             </div>
@@ -134,6 +134,7 @@ export default function Hero({ content, metrics, lang, theme }) {
 
           <div className="hero-visual hero-stagger-3">
             <div className="portrait-stage portrait-seamless-stage">
+              <div className="portrait-arch-ring" aria-hidden="true" />
               <div className="portrait-soft-glow" aria-hidden="true" />
               <img
                 src={`${import.meta.env.BASE_URL}laras-photo.jpg?v=6`}

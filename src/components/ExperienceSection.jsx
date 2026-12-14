@@ -80,7 +80,10 @@ export default function ExperienceSection({ content }) {
               >
                 <div className="timeline-top">
                   <h3 className="timeline-org">{item.company}</h3>
-                  <span className="timeline-period">{item.period}</span>
+                  <span className={`timeline-period ${item.featured ? 'timeline-period-live' : ''}`}>
+                    {item.featured && <span className="pulse-dot" style={{ width: '7px', height: '7px' }} />}
+                    <span>{item.period}</span>
+                  </span>
                 </div>
                 <div className="timeline-role">
                   {item.role} •{' '}
@@ -218,6 +221,7 @@ export default function ExperienceSection({ content }) {
                       className="activity-photo-img"
                       loading="lazy"
                     />
+                    <span className="activity-zoom-badge">Zoom</span>
                   </div>
                   <figcaption className="activity-photo-caption">
                     <div style={{ fontWeight: 800, fontSize: '0.92rem' }}>{act.title}</div>

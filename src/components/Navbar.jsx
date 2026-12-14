@@ -5,6 +5,7 @@ import { PROFILE } from '../data/portfolioData';
 export default function Navbar({ content, lang, onToggleLang, theme, onToggleTheme }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
@@ -13,6 +14,7 @@ export default function Navbar({ content, lang, onToggleLang, theme, onToggleThe
       const total = doc.scrollHeight - doc.clientHeight;
       const pct = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0;
       setScrollProgress(pct);
+      setScrolled(window.scrollY > 18);
 
       const offsets = content.nav
         .map((item) => {
@@ -37,7 +39,7 @@ export default function Navbar({ content, lang, onToggleLang, theme, onToggleThe
         <div className="scroll-progress-bar" style={{ width: `${scrollProgress}%` }} />
       </div>
 
-      <header className="navbar">
+      <header className={`navbar ${scrolled ? 'navbar-scrolled' : ''}`}>
         <div className="container navbar-inner">
           <a href="#top" className="brand" aria-label={PROFILE.name}>
             <span className="brand-mark">{PROFILE.initials}</span>
@@ -76,6 +78,10 @@ export default function Navbar({ content, lang, onToggleLang, theme, onToggleThe
             >
               {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
             </button>
+
+            <a href="#contact" className="btn btn-primary btn-sm nav-desktop-cta">
+              {content.ctaHire}
+            </a>
 
             <button
               type="button"

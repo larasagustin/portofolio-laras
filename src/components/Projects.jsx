@@ -4,7 +4,7 @@ import GitHubIcon from './GitHubIcon';
 import ProjectVisual from './ProjectVisual';
 import Reveal from './Reveal';
 
-export default function Projects({ content }) {
+export default function Projects({ content, lang = 'id' }) {
   const [activeFilter, setActiveFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeShotIdx, setActiveShotIdx] = useState(0);
@@ -53,12 +53,24 @@ export default function Projects({ content }) {
             style={{ cursor: 'pointer' }}
           >
             {thumb ? (
-              <img
-                src={`${baseUrl}${thumb.src}`}
-                alt={`${project.title} — ${thumb.label}`}
-                className="project-thumb-img"
-                loading="lazy"
-              />
+              <div className="project-browser-frame">
+                <div className="project-browser-bar" aria-hidden="true">
+                  <span className="browser-dots">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span className="browser-label">{thumb.label}</span>
+                </div>
+                <div className="project-browser-viewport">
+                  <img
+                    src={`${baseUrl}${thumb.src}`}
+                    alt={`${project.title} — ${thumb.label}`}
+                    className="project-thumb-img"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
             ) : (
               <ProjectVisual type={project.previewType} />
             )}
@@ -112,7 +124,7 @@ export default function Projects({ content }) {
               {!project.repoUrl && (
                 <span className="project-access-hint" title={project.accessNote}>
                   <Lock size={13} />
-                  <span>Demo on Request</span>
+                  <span>{lang === 'id' ? 'Demo saat wawancara' : 'Demo on Request'}</span>
                 </span>
               )}
             </div>
@@ -133,18 +145,25 @@ export default function Projects({ content }) {
 
         <Reveal delay={70}>
           <div className="filter-bar" role="tablist" aria-label="Project categories">
-            {content.filters.map((filter) => (
-              <button
-                key={filter.id}
-                type="button"
-                role="tab"
-                aria-selected={activeFilter === filter.id}
-                className={`filter-pill ${activeFilter === filter.id ? 'active' : ''}`}
-                onClick={() => setActiveFilter(filter.id)}
-              >
-                {filter.label}
-              </button>
-            ))}
+            {content.filters.map((filter) => {
+              const count =
+                filter.id === 'all'
+                  ? content.items.length
+                  : content.items.filter((i) => i.category === filter.id).length;
+              return (
+                <button
+                  key={filter.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeFilter === filter.id}
+                  className={`filter-pill ${activeFilter === filter.id ? 'active' : ''}`}
+                  onClick={() => setActiveFilter(filter.id)}
+                >
+                  <span>{filter.label}</span>
+                  <span className="filter-count">{count}</span>
+                </button>
+              );
+            })}
           </div>
         </Reveal>
 
@@ -295,7 +314,7 @@ export default function Projects({ content }) {
                   className="btn btn-primary btn-sm"
                 >
                   <GitHubIcon size={15} />
-                  <span>Lihat Repository GitHub</span>
+                  <span>{lang === 'id' ? 'Lihat Repository GitHub' : 'View GitHub Repository'}</span>
                   <ArrowUpRight size={15} />
                 </a>
               </div>

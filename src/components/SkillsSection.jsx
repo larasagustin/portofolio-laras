@@ -42,9 +42,12 @@ export default function SkillsSection({ content }) {
                     <div className="skill-icon-box">
                       <Icon size={20} />
                     </div>
-                    <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 800 }}>
+                    <h3 style={{ margin: 0, fontSize: '1.08rem', fontWeight: 800, flex: 1 }}>
                       {group.title}
                     </h3>
+                    <span className="skill-count-badge">
+                      {String(group.items.length).padStart(2, '0')}
+                    </span>
                   </div>
 
                   <div className="skill-pills">
