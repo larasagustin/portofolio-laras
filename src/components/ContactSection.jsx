@@ -7,7 +7,9 @@ import Reveal from './Reveal';
 
 export default function ContactSection({ content, lang }) {
   const [name, setName] = useState('');
-  const [subject, setSubject] = useState('');
+  const [company, setCompany] = useState('');
+  const [selectedTopic, setSelectedTopic] = useState('');
+  const [customSubject, setCustomSubject] = useState('');
   const [message, setMessage] = useState('');
   const [copied, setCopied] = useState(false);
 
@@ -24,10 +26,12 @@ export default function ContactSection({ content, lang }) {
   };
 
   const buildComposedText = () => {
-    const sender = name.trim() || (lang === 'id' ? 'Perusahaan / Rekruter' : 'Company / Recruiter');
+    const senderName = name.trim() || (lang === 'id' ? 'Perusahaan / Rekruter' : 'Company / Recruiter');
+    const sender = company.trim() ? `${senderName} — ${company.trim()}` : senderName;
     const topic =
-      subject.trim() ||
-      (lang === 'id' ? 'Peluang Kerja / Kolaborasi' : 'Job Opportunity / Collaboration');
+      selectedTopic === '__other__'
+        ? customSubject.trim() || (lang === 'id' ? 'Peluang Kerja / Kolaborasi' : 'Job Opportunity / Collaboration')
+        : selectedTopic || (lang === 'id' ? 'Peluang Kerja / Kolaborasi' : 'Job Opportunity / Collaboration');
     const body =
       message.trim() ||
       (lang === 'id'
@@ -170,42 +174,79 @@ export default function ContactSection({ content, lang }) {
             </div>
           </Reveal>
 
-          <Reveal delay={140}>
+          <Reveal delay={140} style={{ height: '100%' }}>
             <form className="contact-form-card" onSubmit={handleSendWhatsApp}>
-              <h3 style={{ margin: '0 0 6px', fontSize: '1.22rem', fontWeight: 800 }}>
+              <h3 style={{ margin: '0 0 6px', fontSize: '1.35rem', fontWeight: 800 }}>
                 {content.formTitle}
               </h3>
-              <p style={{ margin: '0 0 20px', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
+              <p style={{ margin: '0 0 22px', fontSize: '0.94rem', color: 'var(--text-secondary)' }}>
                 {content.formDesc}
               </p>
 
-              <div className="form-group">
-                <label className="form-label" htmlFor="contact-name">
-                  {content.fieldName}
-                </label>
-                <input
-                  id="contact-name"
-                  type="text"
-                  className="form-input"
-                  placeholder={content.fieldNamePlaceholder}
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                />
+              <div className="form-row-two">
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-name">
+                    {content.fieldName}
+                  </label>
+                  <input
+                    id="contact-name"
+                    type="text"
+                    className="form-input"
+                    placeholder={content.fieldNamePlaceholder}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-company">
+                    {content.fieldCompany}
+                  </label>
+                  <input
+                    id="contact-company"
+                    type="text"
+                    className="form-input"
+                    placeholder={content.fieldCompanyPlaceholder}
+                    value={company}
+                    onChange={(e) => setCompany(e.target.value)}
+                  />
+                </div>
               </div>
 
               <div className="form-group">
                 <label className="form-label" htmlFor="contact-subject">
                   {content.fieldSubject}
                 </label>
-                <input
+                <select
                   id="contact-subject"
-                  type="text"
-                  className="form-input"
-                  placeholder={content.fieldSubjectPlaceholder}
-                  value={subject}
-                  onChange={(e) => setSubject(e.target.value)}
-                />
+                  className={`form-input form-select ${!selectedTopic ? 'form-select-placeholder' : ''}`}
+                  value={selectedTopic}
+                  onChange={(e) => setSelectedTopic(e.target.value)}
+                >
+                  <option value="">{content.fieldSubjectPlaceholder}</option>
+                  {content.topicOptions.map((opt) => (
+                    <option key={opt.value} value={opt.value}>
+                      {opt.label}
+                    </option>
+                  ))}
+                </select>
               </div>
+
+              {selectedTopic === '__other__' && (
+                <div className="form-group">
+                  <label className="form-label" htmlFor="contact-custom-subject">
+                    {content.customTopicLabel}
+                  </label>
+                  <input
+                    id="contact-custom-subject"
+                    type="text"
+                    className="form-input"
+                    placeholder={content.customTopicPlaceholder}
+                    value={customSubject}
+                    onChange={(e) => setCustomSubject(e.target.value)}
+                  />
+                </div>
+              )}
 
               <div className="form-group">
                 <label className="form-label" htmlFor="contact-message">
@@ -213,22 +254,22 @@ export default function ContactSection({ content, lang }) {
                 </label>
                 <textarea
                   id="contact-message"
-                  rows={4}
+                  rows={5}
                   className="form-input"
-                  style={{ resize: 'vertical' }}
+                  style={{ resize: 'vertical', minHeight: '124px' }}
                   placeholder={content.fieldMessagePlaceholder}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                 />
               </div>
 
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '18px' }}>
-                <button type="submit" className="btn btn-primary">
-                  <WhatsAppIcon size={17} color="#ffffff" />
+              <div className="form-actions-grid">
+                <button type="submit" className="btn btn-primary btn-lg-form">
+                  <WhatsAppIcon size={18} color="#ffffff" />
                   <span>{content.sendWhatsapp}</span>
                 </button>
-                <button type="button" className="btn btn-secondary" onClick={handleSendEmail}>
-                  <GmailIcon size={17} />
+                <button type="button" className="btn btn-secondary btn-lg-form" onClick={handleSendEmail}>
+                  <GmailIcon size={18} />
                   <span>{lang === 'id' ? 'Kirim via Gmail' : 'Send via Gmail'}</span>
                 </button>
               </div>
